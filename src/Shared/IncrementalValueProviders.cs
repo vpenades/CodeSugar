@@ -83,6 +83,15 @@ namespace CodeSugar
 
         #endregion
 
+        #region allow unsafe blocks
+
+        public static IncrementalValueProvider<bool> GetAllowUnsafeProvider(this IncrementalGeneratorInitializationContext context)
+        {
+            return context.CompilationProvider.Select(static (compilation, _) => compilation.Options is CSharpCompilationOptions options && options.AllowUnsafe);
+        }
+
+        #endregion
+
         #region Nuget Package References
 
         public static IncrementalValueProvider<Dictionary<string, string>> GetPackageReferencesProvider(this IncrementalGeneratorInitializationContext context)
