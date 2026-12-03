@@ -7,7 +7,7 @@
   </PropertyGroup>
 
   <PropertyGroup>
-    <ExtraSystemVersion>10.0.15</ExtraSystemVersion>
+    <ExtraSystemVersion>11.0.0</ExtraSystemVersion>
     <CodeAnalysisVersion>[5.6.0]</CodeAnalysisVersion>
   </PropertyGroup>
 
@@ -26,21 +26,24 @@
     <PackageVersion Include="Microsoft.IO.RecyclableMemoryStream" Version="4.0.1" />
     <PackageVersion Include="Microsoft.ML.OnnxRuntime.Managed" Version="[1.30.0]" />
 
-    <PackageVersion Include="Avalonia" Version="12.1.6" />
+    <PackageVersion Include="Avalonia" Version="12.2.1" />
 
     <PackageVersion Include="MathNet.Numerics" Version="5.0.0" />
-    <PackageVersion Include="NCalc" Version="7.4.0" />
+    <PackageVersion Include="NCalc" Version="7.6.0" />
 
-    <PackageVersion Include="SharpCompress" Version="0.50.8" />
+    <PackageVersion Include="SharpCompress" Version="0.50.12" />
 
     <PackageVersion Include="PhotoSauce.MagicScaler" Version="0.15.0" />
 
     <PackageVersion Include="ContentFilesExample" Version="1.0.2" />
 
-    <PackageVersion Include="SkiaSharp" Version="4.155.0" />
+    <PackageVersion Include="SkiaSharp" Version="4.159.0" />
 
     <PackageVersion Include="SixLabors.ImageSharp" Version="[3.1.12]" />
     <PackageVersion Include="SixLabors.ImageSharp.Drawing" Version="[2.1.7]" />
+
+
+    <PackageVersion Include="log4net" Version="3.6.0" />
 
     
     <!-- https://github.com/thomhurst/TUnit/issues/7739 -->
@@ -49,7 +52,7 @@
     <PackageVersion Include="TestAttachments.TUnit" Version="4.0.0-Preview-20260129-1218" />
     
     <PackageVersion Include="InteropTypes.TensorBitmaps.Core" Version="1.0.0-prv-20260709-140121" />
-    <PackageVersion Include="CodeSugar.Srlzn.Bin.Sources" Version="1.0.0-prv-20261008" />    
+    <PackageVersion Include="CodeSugar.Srlzn.Bin.Sources" Version="1.0.0-prv-20261112" />    
 
   </ItemGroup>
 </Project>
