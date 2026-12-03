@@ -94,6 +94,11 @@ namespace CodeSugar
         public bool LangSupportsNullable => LangVersion >= LanguageVersion.CSharp8;
         public bool LangSupportsGenericAttrs => LangVersion >= LanguageVersion.CSharp11;
 
+        /// <summary>
+        /// Checks if the source code begins with a "// GENERATOR_REQUIRES: x x x" line with package requirements
+        /// </summary>
+        /// <param name="sourceCode"></param>
+        /// <returns></returns>
         public bool CheckCodeRequirements(string sourceCode)
         {
             var commentLines = new List<string>();
