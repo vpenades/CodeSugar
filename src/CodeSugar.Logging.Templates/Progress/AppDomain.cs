@@ -1,16 +1,12 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Text;
 using System.IO;
-using System.Runtime.CompilerServices;
-using System.Threading.Tasks;
-using System.Data.Common;
-using System.Security.AccessControl;
 using System.Runtime.Versioning;
+using System.Text;
+using System.Threading.Tasks;
+
 
 #nullable disable
-
-using __LOGLEVEL = System.Diagnostics.TraceEventType;
 
 namespace __CODESUGAR_ROOTNAMESPACE__
 {
@@ -73,7 +69,7 @@ namespace __CODESUGAR_ROOTNAMESPACE__
 
         public static void RedirectCrashLoggingToConsole(this AppDomain appDomain)
         {
-            static IProgress<string> _func(Type type)
+            static __LOGGER _func(Type type)
             {
                 return GetProgressToConsoleLogger(type);
             }            
@@ -81,7 +77,7 @@ namespace __CODESUGAR_ROOTNAMESPACE__
             RedirectCrashLoggingToFactory(appDomain, _func);
         }
 
-        public static void RedirectCrashLoggingToFactory(this AppDomain appDomain, Func<string, IProgress<string>> logFactory)
+        public static void RedirectCrashLoggingToFactory(this AppDomain appDomain, Func<string, __LOGGER> logFactory)
         {
             var logger = logFactory.Invoke(typeof(AppDomain).Name);
 
@@ -89,7 +85,7 @@ namespace __CODESUGAR_ROOTNAMESPACE__
             TaskScheduler.UnobservedTaskException += (sender, e) => logger.ReportLog(__LOGLEVEL.Critical, _FormatMessage(e.Exception));
         }
 
-        public static void RedirectCrashLoggingToFactory(this AppDomain appDomain, Func<Type, IProgress<string>> logFactory)
+        public static void RedirectCrashLoggingToFactory(this AppDomain appDomain, Func<Type, __LOGGER> logFactory)
         {
             var logger = logFactory.Invoke(typeof(AppDomain));
 

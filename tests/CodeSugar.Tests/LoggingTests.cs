@@ -13,20 +13,22 @@ namespace CodeSugar
         public void RegisterLoggerToAppDomain()
         {
             System.AppDomain.CurrentDomain.RedirectCrashLoggingToConsole();
+
+            
         }
 
         [Test]
         public async Task TestSharedlogger()
         {
-            await Assert.That(typeof(LoggingTests).TryGetSharedLogger(out var logger)).IsFalse();
+            var logger1 = typeof(LoggingTests).GetSharedLogger();
+            await Assert.That(logger1.GetType().Name).StartsWith("_NullProgressSink");
 
-            var sink = new Progress<string>(msg => { });
+            System.AppDomain.CurrentDomain.SetLog4netSharedLogger();
 
-            System.AppDomain.CurrentDomain.SetSharedLogger(sink);
+            var logger2 = typeof(LoggingTests).GetSharedLogger();
+            await Assert.That(logger2.GetType().Name).IsEqualTo("_Log4NetToProgressAdapter");            
 
-            await Assert.That(typeof(LoggingTests).TryGetSharedLogger(out logger)).IsTrue();
-
-            await Assert.That(logger).IsEqualTo(sink);
+            logger2.LogInformation("hello world");
         }
 
         [Explicit]

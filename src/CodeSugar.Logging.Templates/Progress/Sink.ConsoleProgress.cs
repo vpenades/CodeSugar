@@ -2,20 +2,9 @@
 using System.Collections.Generic;
 using System.Text;
 using System.IO;
-using System.Runtime.CompilerServices;
 using System.Diagnostics.CodeAnalysis;
 
 #nullable disable
-
-using __LOGLEVEL = System.Diagnostics.TraceEventType;
-
-using __LOGPROGRESS4 = System.IProgress<(System.Diagnostics.TraceEventType level, System.Exception ex, string msg, object[] args)>;
-using __LOGPROGRESS3 = System.IProgress<(System.Diagnostics.TraceEventType level, System.Exception ex, string msg)>;
-using __LOGPROGRESS2 = System.IProgress<(System.Diagnostics.TraceEventType level, string msg)>;
-using __LOGPROGRESS1 = System.IProgress<string>;
-using __LOGPROGRESS0 = System.IProgress<int>;
-using __LOGPROGRESSEX = System.IProgress<System.Exception>;
-
 
 namespace __CODESUGAR_ROOTNAMESPACE__
 {
@@ -32,7 +21,7 @@ namespace __CODESUGAR_ROOTNAMESPACE__
         {
             if (targetType == null) return _NullProgressSink<string>.Instance;
 
-            return new _PlainTextConsoleProgressSink(targetType, options.infoLevel, options.errorLevel);
+            return new _PlainTextConsoleProgressSink(targetType.Name, options.infoLevel, options.errorLevel);
         }
 
         [return: NotNull]
@@ -40,19 +29,19 @@ namespace __CODESUGAR_ROOTNAMESPACE__
         {
             if (targetType == null) return _NullProgressSink<string>.Instance;
 
-            return new _PlainTextConsoleProgressSink(targetType, infoLevel, errorLevel);
+            return new _PlainTextConsoleProgressSink(targetType.Name, infoLevel, errorLevel);
         }
 
         private class _PlainTextConsoleProgressSink : __LOGPROGRESS0, __LOGPROGRESS1, __LOGPROGRESS2, __LOGPROGRESS3, __LOGPROGRESS4, __LOGPROGRESSEX
         {
             #region lifecycle
 
-            public _PlainTextConsoleProgressSink(Type type, __LOGLEVEL minInfoLevel, __LOGLEVEL? minErrorLevel)
+            public _PlainTextConsoleProgressSink(string name, __LOGLEVEL minInfoLevel, __LOGLEVEL? minErrorLevel)
             {
-                if (type == null) throw new ArgumentNullException(nameof(type));
+                if (name == null) throw new ArgumentNullException(nameof(name));
                 if (minErrorLevel.HasValue && minErrorLevel.Value > minErrorLevel) throw new ArgumentOutOfRangeException(nameof(minErrorLevel), $"must be less or equal than {minInfoLevel}");
 
-                _type = type;
+                _name = name;
                 _MinInfoLevel = minInfoLevel;
                 _MinErrorLevel = minErrorLevel;
             }
@@ -61,7 +50,7 @@ namespace __CODESUGAR_ROOTNAMESPACE__
 
             #region data
 
-            private readonly Type _type;
+            private readonly string _name;
             private readonly __LOGLEVEL _MinInfoLevel;
             private readonly __LOGLEVEL? _MinErrorLevel;
 
@@ -136,7 +125,7 @@ namespace __CODESUGAR_ROOTNAMESPACE__
 
                 if (isRedirected)
                 {
-                    msg = _FormatAsLog4net(level, _type.Name, msg);
+                    msg = _FormatAsLog4net(level, _name, msg);
                     sink.WriteLine(msg);
                     if (level == __LOGLEVEL.Critical) sink.Flush();
                 }

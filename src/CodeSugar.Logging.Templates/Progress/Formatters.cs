@@ -6,9 +6,6 @@ using System.Runtime.CompilerServices;
 
 #nullable disable
 
-using __LOGLEVEL = System.Diagnostics.TraceEventType;
-using System.Reflection.Emit;
-
 namespace __CODESUGAR_ROOTNAMESPACE__
 {
     partial class CodeSugarLoggingExtensions

@@ -6,15 +6,6 @@ using System.Runtime.CompilerServices;
 
 #nullable disable
 
-using __LOGLEVEL = System.Diagnostics.TraceEventType;
-
-using __LOGPROGRESS4 = System.IProgress<(System.Diagnostics.TraceEventType level, System.Exception ex, string msg, object[] args)>;
-using __LOGPROGRESS3 = System.IProgress<(System.Diagnostics.TraceEventType level, System.Exception ex, string msg)>;
-using __LOGPROGRESS2 = System.IProgress<(System.Diagnostics.TraceEventType level, string msg)>;
-using __LOGPROGRESS1 = System.IProgress<string>;
-using __LOGPROGRESS0 = System.IProgress<int>;
-
-
 namespace __CODESUGAR_ROOTNAMESPACE__
 {
     partial class CodeSugarLoggingExtensions

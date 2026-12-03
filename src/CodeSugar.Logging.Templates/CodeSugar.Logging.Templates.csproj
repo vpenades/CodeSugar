@@ -1,9 +1,17 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>    
+    <TargetFrameworks>netstandard2.1;net10.0</TargetFrameworks>
   </PropertyGroup>
 
-  <Import Project="..\Template.props"/>
+  <Import Project="..\Template.props" />
+
+  <PropertyGroup>
+    <DefineConstants>$(DefineConstants);__REFERENCES_LOG4NET</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="log4net" />
+  </ItemGroup>
 
 </Project>

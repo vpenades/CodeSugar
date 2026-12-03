@@ -15,8 +15,12 @@
   <!-- Configuration =================================================================================== -->
 
 	<PropertyGroup Condition=" '$(TargetFramework)' == 'netstandard2.0' ">
-		<LangVersion>8</LangVersion>
+		<LangVersion>10</LangVersion>
 	</PropertyGroup>
+
+  <PropertyGroup Condition=" '$(TargetFramework)' == 'netstandard2.1' ">
+    <LangVersion>10</LangVersion>
+  </PropertyGroup>
 
   <PropertyGroup>
     <!-- do not use versions over 8 because it's the max supported by Unity -->    

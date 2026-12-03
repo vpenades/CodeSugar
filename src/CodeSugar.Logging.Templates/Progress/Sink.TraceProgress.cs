@@ -5,15 +5,6 @@ using System.Diagnostics.CodeAnalysis;
 
 #nullable disable
 
-using __LOGLEVEL = System.Diagnostics.TraceEventType;
-
-using __LOGPROGRESS4 = System.IProgress<(System.Diagnostics.TraceEventType level, System.Exception ex, string msg, object[] args)>;
-using __LOGPROGRESS3 = System.IProgress<(System.Diagnostics.TraceEventType level, System.Exception ex, string msg)>;
-using __LOGPROGRESS2 = System.IProgress<(System.Diagnostics.TraceEventType level, string msg)>;
-using __LOGPROGRESS1 = System.IProgress<string>;
-using __LOGPROGRESS0 = System.IProgress<int>;
-using __LOGPROGRESSEX = System.IProgress<System.Exception>;
-
 namespace __CODESUGAR_ROOTNAMESPACE__
 {
     partial class CodeSugarLoggingExtensions
@@ -26,7 +17,7 @@ namespace __CODESUGAR_ROOTNAMESPACE__
             return new _ProgressToTraceLogger(targetType);
         }
 
-        private class _ProgressToTraceLogger : __LOGPROGRESS0, __LOGPROGRESS1, __LOGPROGRESS2, __LOGPROGRESS3, __LOGPROGRESS4, __LOGPROGRESSEX
+        private sealed class _ProgressToTraceLogger : __LOGPROGRESS0, __LOGPROGRESS1, __LOGPROGRESS2, __LOGPROGRESS3, __LOGPROGRESS4, __LOGPROGRESSEX
         {
             #region lifecycle
 

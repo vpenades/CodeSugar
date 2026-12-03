@@ -4,8 +4,6 @@ using System.Diagnostics.CodeAnalysis;
 using System.IO;
 using System.Text;
 
-using __LOGPROGRESS1 = System.IProgress<string>;
-
 #nullable disable
 
 namespace __CODESUGAR_ROOTNAMESPACE__
@@ -13,29 +11,47 @@ namespace __CODESUGAR_ROOTNAMESPACE__
     partial class CodeSugarLoggingExtensions
     {
         /// <summary>
-        /// we wrap the logger in a private type to ensure only us can access the typed pool
+        /// This is the key used in <see cref="AppContext.GetData(string)"/>
         /// </summary>
-        private struct _PrivateContainer
+        private const string _AppDataKey = "__ProgressLogging_26DD212C-F194-429C-903E-3D3340141371";
+
+        
+
+        public static void SetConsoleSharedLogger(this AppDomain appDomain, __LOGLEVEL infoLevel = _DefaultLogLevel, __LOGLEVEL? errorLevel = null)
         {
-            public __LOGPROGRESS1 Logger { get; set; }
+            SetSharedLogger(appDomain, name => new _PlainTextConsoleProgressSink(name, infoLevel, errorLevel));
         }
 
-        private static readonly System.Buffers.ArrayPool<_PrivateContainer> _Pool = System.Buffers.ArrayPool<_PrivateContainer>.Shared;
-
-        public static void SetSharedLogger(this AppDomain appDomain, __LOGPROGRESS1 logger)
+        public static void SetSharedLogger(this AppDomain appDomain, Func<string,__LOGPROGRESS4> logManager)
         {
-            var rent = _Pool.Rent(1);
-            rent[0].Logger = logger;
-            _Pool.Return(rent, false);
+            #if NET7_0_OR_GREATER
+            System.AppContext.SetData(_AppDataKey, logManager);
+            #else
+            appDomain.SetData(_AppDataKey, logManager);
+            #endif            
         }
+
+        internal static bool TryGetSharedLogger(this AppDomain appDomain, out Func<string, __LOGPROGRESS4> logManager)
+        {
+            logManager = appDomain.GetData(_AppDataKey) as Func<string, __LOGPROGRESS4>;
+            if (logManager != null) return true;
+
+            #if NET7_0_OR_GREATER
+            logManager = System.AppContext.GetData(_AppDataKey) as Func<string,__LOGPROGRESS4>;
+            if (logManager != null) return true;
+            #endif
+            
+            return false;                     
+        }
+        
 
         [return: NotNull]
         public static __LOGPROGRESS1 GetSharedOrTraceLogger(this Type targetType)
         {
             if (targetType == null) return _NullProgressSink<string>.Instance;
 
-            return TryGetSharedLogger(targetType, out var sink)
-                ? sink
+            return TryGetSharedLogger(System.AppDomain.CurrentDomain, out var logMgr) && logMgr != null
+                ? _ProgressToShared.CastToBasicProgress(logMgr.Invoke(targetType.Name))
                 : GetProgressToTraceLogger(targetType);
         }
 
@@ -44,20 +60,74 @@ namespace __CODESUGAR_ROOTNAMESPACE__
         {
             if (targetType == null) return _NullProgressSink<string>.Instance;
 
-            return TryGetSharedLogger(targetType, out var sink)
-                ? sink
+            return TryGetSharedLogger(System.AppDomain.CurrentDomain, out var logMgr) && logMgr != null
+                ? _ProgressToShared.CastToBasicProgress(logMgr.Invoke(targetType.Name))
                 : deflogger ?? _NullProgressSink<string>.Instance;
         }
 
-        internal static bool TryGetSharedLogger(this Type type, out __LOGPROGRESS1 logger)
+        [System.Diagnostics.DebuggerDisplay("Logging for {_type.Name}")]
+        private sealed class _ProgressToShared : __LOGPROGRESS0, __LOGPROGRESS1, __LOGPROGRESS2, __LOGPROGRESS3, __LOGPROGRESS4, __LOGPROGRESSEX, IServiceProvider
         {
-            var rent = _Pool.Rent(1);
-            logger = rent[0].Logger;
-            _Pool.Return(rent, false);
+            #region lifecycle
 
-            return logger != null;            
+            public static __LOGPROGRESS1 CastToBasicProgress(__LOGPROGRESS4 sink)
+            {
+                if (sink is __LOGPROGRESS1 log1) return log1;
+                return new _ProgressToShared(sink);
+            }
+                
+
+            private _ProgressToShared(__LOGPROGRESS4 sink)
+            {
+                System.Diagnostics.Debug.Assert(sink != null);
+                _sink = sink;
+            }
+
+            #endregion
+
+            #region data            
+            private readonly __LOGPROGRESS4 _sink;
+
+            #endregion
+
+            #region API
+
+            public void Report((__LOGLEVEL level, Exception ex, string msg, object[] args) value)
+            {
+                _sink.ReportLog(value.level, value.ex, value.msg, value.args);
+            }
+
+            public void Report((__LOGLEVEL level, Exception ex, string msg) value)
+            {
+                _sink.ReportLog(value.level, value.ex, value.msg);
+            }
+
+            public void Report(Exception ex)
+            {
+                _sink.ReportLog(__LOGLEVEL.Error, ex, ex.Message);
+            }
+
+            public void Report((__LOGLEVEL level, string msg) value)
+            {
+                _sink.ReportLog(value.level, null, value.msg);
+            }
+
+            public void Report(int value)
+            {
+                _sink.ReportLog(__LOGLEVEL.Verbose, value.ToString());
+            }
+
+            public void Report(string value)
+            {
+                _sink.ReportLog(__LOGLEVEL.Verbose, value);
+            }
+
+            public object GetService(Type serviceType)
+            {
+                return serviceType == _sink.GetType() ? _sink : (object)null;
+            }
+
+            #endregion
         }
-
-
     }
 }
