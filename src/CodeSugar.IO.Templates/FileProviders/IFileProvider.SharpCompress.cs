@@ -1,4 +1,6 @@
-﻿using System;
+﻿// GENERATOR_REQUIRES: SharpCompress Microsoft.Extensions.FileProviders.Abstractions
+
+using System;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
@@ -14,13 +16,6 @@ using SharpCompress.Archives;
 using SharpCompress.Readers;
 
 #nullable disable
-
-using __FINFO = System.IO.FileInfo;
-using __XINFO = Microsoft.Extensions.FileProviders.IFileInfo;
-using __MATCHCASING = System.IO.MatchCasing;
-
-using __PROGRESS = System.IProgress<int>;
-using __LOGGER = System.IProgress<string>;
 
 namespace __CODESUGAR_ROOTNAMESPACE__
 {
@@ -44,16 +39,16 @@ namespace __CODESUGAR_ROOTNAMESPACE__
         #region nested types
 
         /// <summary>
-        /// Represents a <see cref="IFileProvider"/> over a <see cref="SharpCompress.Archives.IArchive"/>
+        /// Represents a <see cref="__XPROVIDER"/> over a <see cref="SharpCompress.Archives.IArchive"/>
         /// </summary>
         [System.Diagnostics.DebuggerDisplay("_SharpCompressProvider {_ArchiveName,nq}")]
-        sealed class _SharpCompressProvider : IFileProvider, IServiceProvider
+        sealed class _SharpCompressProvider : __XPROVIDER, IServiceProvider
         {
             #region lifecycle        
 
             public object GetService(Type serviceType)
             {
-                if (typeof(__MATCHCASING) == serviceType) return __MATCHCASING.CaseSensitive;
+                if (typeof(__PATHCASING) == serviceType) return __PATHCASING.CaseSensitive;
                 return null;
             }            
 

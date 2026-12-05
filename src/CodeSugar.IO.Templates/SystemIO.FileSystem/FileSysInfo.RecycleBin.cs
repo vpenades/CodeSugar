@@ -9,11 +9,6 @@ using System.Runtime.CompilerServices;
 #nullable disable
 
 using __IOPATH = System.IO.Path;
-using __FINFO = System.IO.FileInfo;
-using __DINFO = System.IO.DirectoryInfo;
-using __SINFO = System.IO.FileSystemInfo;
-using __MATCHCASING = System.IO.MatchCasing;
-
 
 namespace __CODESUGAR_ROOTNAMESPACE__
 {

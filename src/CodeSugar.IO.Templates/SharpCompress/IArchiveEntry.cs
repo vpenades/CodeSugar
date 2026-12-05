@@ -1,16 +1,14 @@
-﻿using System;
+﻿// GENERATOR_REQUIRES: SharpCompress
+
+using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Runtime.CompilerServices;
-using System.Text;
 
 
 #nullable disable
 
 using __SCARCHENTRY = SharpCompress.Archives.IArchiveEntry;
-
-using __STREAMFUNC = System.Func<System.IO.FileMode, System.IO.Stream>;
-using __STREAMTASK = System.Func<System.IO.FileMode, System.Threading.CancellationToken, System.Threading.Tasks.Task<System.IO.Stream>>;
 
 namespace __CODESUGAR_ROOTNAMESPACE__
 {

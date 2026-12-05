@@ -8,10 +8,6 @@ using System.Runtime.CompilerServices;
 #nullable disable
 
 using __IOPATH = System.IO.Path;
-using __FINFO = System.IO.FileInfo;
-using __DINFO = System.IO.DirectoryInfo;
-using __SINFO = System.IO.FileSystemInfo;
-using __MATCHCASING = System.IO.MatchCasing;
 
 namespace __CODESUGAR_ROOTNAMESPACE__
 {
@@ -62,7 +58,7 @@ namespace __CODESUGAR_ROOTNAMESPACE__
         {
             GuardNotNull(finfo);
 
-            return PathEndsWith(__MATCHCASING.PlatformDefault, finfo.FullName, tail);
+            return PathEndsWith(__PATHCASING.PlatformDefault, finfo.FullName, tail);
         }
 
         /// <summary>
@@ -118,7 +114,7 @@ namespace __CODESUGAR_ROOTNAMESPACE__
             if (a == null && bPath == null) return true;
             if (a == null) return false;
 
-            return AreFullPathsEqual(__MATCHCASING.PlatformDefault, a.FullName, bPath);
+            return AreFullPathsEqual(__PATHCASING.PlatformDefault, a.FullName, bPath);
         }
 
         /// <summary>
@@ -130,7 +126,7 @@ namespace __CODESUGAR_ROOTNAMESPACE__
         /// <returns></returns>
         public static bool FullNameStartsWith(this __SINFO a, string path)
         {
-            return PathStartsWith(__MATCHCASING.PlatformDefault, a?.FullName, path);
+            return PathStartsWith(__PATHCASING.PlatformDefault, a?.FullName, path);
         }
 
         /// <summary>
@@ -142,7 +138,7 @@ namespace __CODESUGAR_ROOTNAMESPACE__
         /// <returns></returns>
         public static bool FullNameEndsWith(this __SINFO a, string path)
         {
-            return PathEndsWith(__MATCHCASING.PlatformDefault, a?.FullName, path);
+            return PathEndsWith(__PATHCASING.PlatformDefault, a?.FullName, path);
         }
 
         #region Linq
@@ -150,19 +146,19 @@ namespace __CODESUGAR_ROOTNAMESPACE__
         public static IEnumerable<T> FileSystemDistinct<T>(this IEnumerable<T> files)
             where T : __SINFO
         {
-            return files.Distinct(__MATCHCASING.PlatformDefault.GetFullNameEqualityComparer<T>());
+            return files.Distinct(__PATHCASING.PlatformDefault.GetFullNameEqualityComparer<T>());
         }
         
         public static Dictionary<TKey,TValue> FileSystemToDictionary<TSource,TKey,TValue>(this IEnumerable<TSource> collection, Func<TSource, TKey> keySelector, Func<TSource,TValue> valSelector)
             where TKey: __SINFO
         {
-            return collection.ToDictionary(keySelector, valSelector, __MATCHCASING.PlatformDefault.GetFullNameEqualityComparer<TKey>());
+            return collection.ToDictionary(keySelector, valSelector, __PATHCASING.PlatformDefault.GetFullNameEqualityComparer<TKey>());
         }
         
         /// <summary>
 		/// Gets a <see cref="IEqualityComparer{T}"/> specialises in comparing <see cref="__SINFO.FullName"/>
 		/// </summary>		
-		public static IEqualityComparer<T> GetFullNameEqualityComparer<T>(this __MATCHCASING casing)
+		public static IEqualityComparer<T> GetFullNameEqualityComparer<T>(this __PATHCASING casing)
             where T:__SINFO
         {
             return _FileSystemInfoComparer<T>.GetInstance(casing);
@@ -171,7 +167,7 @@ namespace __CODESUGAR_ROOTNAMESPACE__
         /// <summary>
 		/// Gets a <see cref="IComparer{T}"/> specialises in comparing <see cref="__SINFO.FullName"/>
 		/// </summary>		
-		public static IComparer<T> GetFullNameComparer<T>(this __MATCHCASING casing)
+		public static IComparer<T> GetFullNameComparer<T>(this __PATHCASING casing)
             where T : __SINFO
         {
             return _FileSystemInfoComparer<T>.GetInstance(casing);
@@ -186,7 +182,7 @@ namespace __CODESUGAR_ROOTNAMESPACE__
         {
             private static _FileSystemInfoComparer<T>[] _Comparers;
 
-            public static _FileSystemInfoComparer<T> GetInstance(__MATCHCASING casing)
+            public static _FileSystemInfoComparer<T> GetInstance(__PATHCASING casing)
             {
                 return GetInstance(casing.GetStringComparison());
             }
@@ -214,7 +210,7 @@ namespace __CODESUGAR_ROOTNAMESPACE__
                 return _Comparers[(int)comparison];
             }
 
-			public static _FileSystemInfoComparer<T> Default { get; } = GetInstance(__MATCHCASING.PlatformDefault.GetStringComparison());
+			public static _FileSystemInfoComparer<T> Default { get; } = GetInstance(__PATHCASING.PlatformDefault.GetStringComparison());
 
 			private _FileSystemInfoComparer(StringComparison comparison)
             {

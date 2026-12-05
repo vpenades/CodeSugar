@@ -1,4 +1,6 @@
-﻿using System;
+﻿// GENERATOR_REQUIRES: Microsoft.Extensions.FileProviders.Abstractions
+
+using System;
 using System.Collections.Generic;
 using System.Text;
 using System.IO;
@@ -11,11 +13,6 @@ using Microsoft.Extensions.FileProviders;
 using Microsoft.Extensions.Primitives;
 
 #nullable disable
-
-using __XINFO = Microsoft.Extensions.FileProviders.IFileInfo;
-using __XDIRECTORY = Microsoft.Extensions.FileProviders.IDirectoryContents;
-using __XPROVIDER = Microsoft.Extensions.FileProviders.IFileProvider;
-using __MATCHCASING = System.IO.MatchCasing;
 
 namespace __CODESUGAR_ROOTNAMESPACE__
 {
@@ -43,7 +40,7 @@ namespace __CODESUGAR_ROOTNAMESPACE__
         }
 
         [return: NotNull]
-        public static __XPROVIDER ToIFileProvider(this __XDIRECTORY dir, __MATCHCASING casing)
+        public static __XPROVIDER ToIFileProvider(this __XDIRECTORY dir, __PATHCASING casing)
         {
             switch (dir)
             {
@@ -54,7 +51,7 @@ namespace __CODESUGAR_ROOTNAMESPACE__
         }
 
         [return: NotNull]
-        public static __XPROVIDER ToIFileProvider<T>(this IEnumerable<T> flatFiles, Func<T,string> pathSolver, __MATCHCASING casing) where T: __XINFO
+        public static __XPROVIDER ToIFileProvider<T>(this IEnumerable<T> flatFiles, Func<T,string> pathSolver, __PATHCASING casing) where T: __XINFO
         {
             var traits = new _FileProviderPathTraits(casing.GetStringComparer());
 
@@ -71,7 +68,7 @@ namespace __CODESUGAR_ROOTNAMESPACE__
         private sealed class _FileProviderOverDirectoryContents : __XPROVIDER
         {
             #region lifecycle
-            public _FileProviderOverDirectoryContents(__XDIRECTORY dir, __MATCHCASING casing)
+            public _FileProviderOverDirectoryContents(__XDIRECTORY dir, __PATHCASING casing)
             {
                 _Dir = dir;
                 _Casing = casing;
@@ -82,7 +79,7 @@ namespace __CODESUGAR_ROOTNAMESPACE__
             #region data
 
             private readonly __XDIRECTORY _Dir;
-            private readonly __MATCHCASING _Casing;
+            private readonly __PATHCASING _Casing;
 
             #endregion
 

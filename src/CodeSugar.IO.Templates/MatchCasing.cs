@@ -6,8 +6,6 @@ using System.Runtime.CompilerServices;
 
 #nullable disable
 
-using __IOPATH = System.IO.Path;
-using __PATHCASING = System.IO.MatchCasing;
 using __RTINTEROPSVCS = System.Runtime.InteropServices;
 
 namespace __CODESUGAR_ROOTNAMESPACE__
@@ -21,7 +19,7 @@ namespace __CODESUGAR_ROOTNAMESPACE__
         public static readonly StringComparer __FileSystemStringComparer = __FileSystemIsCaseSensitive
             ? StringComparer.Ordinal
             : StringComparer.OrdinalIgnoreCase;
-        private static readonly StringComparer[] __MatchCasingStringComparer = new StringComparer[]
+        private static readonly StringComparer[] __PATHCASINGStringComparer = new StringComparer[]
         {
             __FileSystemStringComparer,
             StringComparer.Ordinal,
@@ -31,7 +29,7 @@ namespace __CODESUGAR_ROOTNAMESPACE__
         private static readonly StringComparison __FileSystemStringComparison = __FileSystemIsCaseSensitive
             ? StringComparison.Ordinal
             : StringComparison.OrdinalIgnoreCase;
-        private static readonly StringComparison[] __MatchCasingStringComparison = new StringComparison[]
+        private static readonly StringComparison[] __PATHCASINGStringComparison = new StringComparison[]
         {
             __FileSystemStringComparison,
             StringComparison.Ordinal,
@@ -68,12 +66,12 @@ namespace __CODESUGAR_ROOTNAMESPACE__
 
         public static StringComparer GetStringComparer(this __PATHCASING casing)
         {
-            return __MatchCasingStringComparer[(int)casing];
+            return __PATHCASINGStringComparer[(int)casing];
         }
 
         public static StringComparison GetStringComparison(this __PATHCASING casing)
         {
-            return __MatchCasingStringComparison[(int)casing];
+            return __PATHCASINGStringComparison[(int)casing];
         }
 
         /// <summary>

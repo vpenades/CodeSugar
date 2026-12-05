@@ -9,10 +9,7 @@ using System.Runtime.CompilerServices;
 
 #nullable disable
 
-using __FINFO = System.IO.FileInfo;
-using __DINFO = System.IO.DirectoryInfo;
 using __SPECIALFOLDER = System.Environment.SpecialFolder;
-using __PATHCASING = System.IO.MatchCasing;
 
 namespace __CODESUGAR_ROOTNAMESPACE__
 {

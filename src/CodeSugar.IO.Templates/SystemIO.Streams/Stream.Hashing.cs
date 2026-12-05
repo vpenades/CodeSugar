@@ -5,11 +5,7 @@ using System.Diagnostics;
 
 #nullable disable
 
-using __STREAM = System.IO.Stream;
-using __MEMSTREAM = System.IO.MemoryStream;
 using __LAZYHASHALGORYTHM = System.Lazy<System.Security.Cryptography.HashAlgorithm>;
-
-using __STREAMFUNC = System.Func<System.IO.FileMode, System.IO.Stream>;
 
 namespace __CODESUGAR_ROOTNAMESPACE__
 {

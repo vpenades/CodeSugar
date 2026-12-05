@@ -9,11 +9,7 @@ using System.Runtime.CompilerServices;
 
 #nullable disable
 
-using __STREAM = System.IO.Stream;
 using __BYTESSEGMENT = System.ArraySegment<byte>;
-
-using __STREAMFUNC = System.Func<System.IO.FileMode, System.IO.Stream>;
-using __STREAMTASK = System.Func<System.IO.FileMode, System.Threading.CancellationToken, System.Threading.Tasks.Task<System.IO.Stream>>;
 
 namespace __CODESUGAR_ROOTNAMESPACE__
 {

@@ -8,11 +8,6 @@ using System.Diagnostics.CodeAnalysis;
 
 #nullable disable
 
-using __XINFO = Microsoft.Extensions.FileProviders.IFileInfo;
-using __XDIRECTORY = Microsoft.Extensions.FileProviders.IDirectoryContents;
-using __MATCHCASING = System.IO.MatchCasing;
-
-
 namespace __CODESUGAR_ROOTNAMESPACE__
 {
     partial class CodeSugarExtensions
@@ -26,7 +21,7 @@ namespace __CODESUGAR_ROOTNAMESPACE__
         }
 
         [return: NotNull]
-        public static __XINFO FindEntry(this __XINFO xfile, __MATCHCASING casing, params string[] path)
+        public static __XINFO FindEntry(this __XINFO xfile, __PATHCASING casing, params string[] path)
         {
             GuardNotNull(xfile);
             var cmp = GetStringComparison(casing);
@@ -42,7 +37,7 @@ namespace __CODESUGAR_ROOTNAMESPACE__
         }
 
         [return: NotNull]
-        public static __XINFO FindEntry(this __XDIRECTORY xdir, __MATCHCASING casing, params string[] path)
+        public static __XINFO FindEntry(this __XDIRECTORY xdir, __PATHCASING casing, params string[] path)
         {
             GuardNotNull(xdir);
             var cmp = GetStringComparison(casing);

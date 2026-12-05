@@ -1,4 +1,6 @@
-﻿using System;
+﻿// GENERATOR_REQUIRES: Microsoft.Extensions.FileProviders.Abstractions
+
+using System;
 using System.Collections.Generic;
 using System.Text;
 using System.IO;
@@ -7,16 +9,11 @@ using System.Runtime.CompilerServices;
 
 #nullable disable
 
-using __XINFO = Microsoft.Extensions.FileProviders.IFileInfo;
-using __XDIRECTORY = Microsoft.Extensions.FileProviders.IDirectoryContents;
-using __MATCHCASING = System.IO.MatchCasing;
-
-
 namespace __CODESUGAR_ROOTNAMESPACE__
 {
     partial class CodeSugarExtensions
     {
-        public static int GetIFileInfoHashCode<T>(this __MATCHCASING casing, T xfile)
+        public static int GetIFileInfoHashCode<T>(this __PATHCASING casing, T xfile)
             where T: __XINFO
         {
             if (xfile == null) return 0;
@@ -32,12 +29,12 @@ namespace __CODESUGAR_ROOTNAMESPACE__
         /// <param name="casing">if resources define physical paths, the casing to use for comparing the paths</param>
         /// <returns></returns>
         [Obsolete("Use AreEqualIFileInfos", true)]
-        public static bool IsSameResourceAs(this __XINFO left, __XINFO right, __MATCHCASING casing)
+        public static bool IsSameResourceAs(this __XINFO left, __XINFO right, __PATHCASING casing)
         {
             return AreEqualIFileInfos(casing, left, right);
         }
 
-        public static bool AreEqualIFileInfos<TLeft,TRight>(this __MATCHCASING casing, TLeft left, TRight right)
+        public static bool AreEqualIFileInfos<TLeft,TRight>(this __PATHCASING casing, TLeft left, TRight right)
             where TLeft: __XINFO
             where TRight: __XINFO
         {
@@ -73,7 +70,7 @@ namespace __CODESUGAR_ROOTNAMESPACE__
             return string.Equals(xfile.Name, name, cmp);
         }
 
-        public static bool NameEquals(this __XINFO xfile, string name, __MATCHCASING casing)
+        public static bool NameEquals(this __XINFO xfile, string name, __PATHCASING casing)
         {
             var cmp = GetStringComparison(casing);
             return string.Equals(xfile.Name, name, cmp);
@@ -95,13 +92,13 @@ namespace __CODESUGAR_ROOTNAMESPACE__
             return true;
         }
 
-        private static bool _TryGetMatchCasing<T>(T casingSource, out __MATCHCASING casing)
+        private static bool _TryGetMatchCasing<T>(T casingSource, out __PATHCASING casing)
         {
             if (casingSource == null) throw new ArgumentNullException(nameof(casingSource));
 
             if (casingSource is IServiceProvider srv)
             {
-                if (srv.GetService(typeof(__MATCHCASING)) is __MATCHCASING srvCasing)
+                if (srv.GetService(typeof(__PATHCASING)) is __PATHCASING srvCasing)
                 {
                     casing = srvCasing;
                     return true;
@@ -110,7 +107,7 @@ namespace __CODESUGAR_ROOTNAMESPACE__
 
             if (casingSource is __XINFO xfile && IsPhysical(xfile))
             {
-                casing = __MATCHCASING.PlatformDefault;
+                casing = __PATHCASING.PlatformDefault;
                 return true;
             }
 
@@ -119,7 +116,7 @@ namespace __CODESUGAR_ROOTNAMESPACE__
                 switch(xdir.GetType().FullName)
                 {
                     case "Microsoft.Extensions.FileProviders.Internal.PhysicalDirectoryContents":
-                        casing = __MATCHCASING.PlatformDefault;
+                        casing = __PATHCASING.PlatformDefault;
                         return true;
                 }                
             }

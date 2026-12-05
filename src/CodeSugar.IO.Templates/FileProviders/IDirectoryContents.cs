@@ -1,4 +1,6 @@
-﻿using System;
+﻿// GENERATOR_REQUIRES: Microsoft.Extensions.FileProviders.Abstractions
+
+using System;
 using System.Collections.Generic;
 using System.Text;
 using System.IO;
@@ -10,11 +12,6 @@ using System.Collections;
 using Microsoft.Extensions.FileProviders;
 
 #nullable disable
-
-using __XINFO = Microsoft.Extensions.FileProviders.IFileInfo;
-using __XPROVIDER = Microsoft.Extensions.FileProviders.IFileProvider;
-using __XDIRECTORY = Microsoft.Extensions.FileProviders.IDirectoryContents;
-using __MATCHCASING = System.IO.MatchCasing;
 
 namespace __CODESUGAR_ROOTNAMESPACE__
 {
@@ -96,7 +93,7 @@ namespace __CODESUGAR_ROOTNAMESPACE__
         }
 
         [return: NotNull]
-        public static __XDIRECTORY ToIDirectoryContents<T>([DisallowNull] this IEnumerable<T> files, Func<T, string> fullPathFunc, string pathSelector, __MATCHCASING casing)
+        public static __XDIRECTORY ToIDirectoryContents<T>([DisallowNull] this IEnumerable<T> files, Func<T, string> fullPathFunc, string pathSelector, __PATHCASING casing)
             where T: __XINFO
         {
             switch (files)
@@ -107,7 +104,7 @@ namespace __CODESUGAR_ROOTNAMESPACE__
         }
 
         [return: NotNull]
-        public static __XDIRECTORY ToIDirectoryContents<T>([DisallowNull] this IEnumerable<T> files, string name, Func<T, string> fullPathFunc, string pathSelector, __MATCHCASING casing)
+        public static __XDIRECTORY ToIDirectoryContents<T>([DisallowNull] this IEnumerable<T> files, string name, Func<T, string> fullPathFunc, string pathSelector, __PATHCASING casing)
             where T : __XINFO
         {
             switch (files)
@@ -227,7 +224,7 @@ namespace __CODESUGAR_ROOTNAMESPACE__
             where T: __XINFO
         {
             #region lifecycle
-            public _DirectoryCollectionSlice(IEnumerable<T> flattenedEntries, Func<T, string> fullPathFunc, string pathSelector, __MATCHCASING casing)
+            public _DirectoryCollectionSlice(IEnumerable<T> flattenedEntries, Func<T, string> fullPathFunc, string pathSelector, __PATHCASING casing)
             {
                 if (string.IsNullOrEmpty(pathSelector)) pathSelector = "/";
 
@@ -316,7 +313,7 @@ namespace __CODESUGAR_ROOTNAMESPACE__
             where T : __XINFO
         {
             #region lifecycle
-            public _NamedDirectoryCollectionSlice(string name, IEnumerable<T> files, Func<T, string> fullPathFunc, string pathSelector, __MATCHCASING casing)
+            public _NamedDirectoryCollectionSlice(string name, IEnumerable<T> files, Func<T, string> fullPathFunc, string pathSelector, __PATHCASING casing)
                 : base(files, fullPathFunc, pathSelector, casing)
             {
                 this.Name = name;

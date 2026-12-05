@@ -6,7 +6,6 @@ using System.IO;
 #nullable disable
 
 using __DRIVE = System.IO.DriveInfo;
-using __DINFO = System.IO.DirectoryInfo;
 
 namespace __CODESUGAR_ROOTNAMESPACE__
 {

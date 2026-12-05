@@ -1,4 +1,6 @@
-﻿using System;
+﻿// GENERATOR_REQUIRES: Microsoft.Extensions.FileProviders.Abstractions
+
+using System;
 using System.Collections.Generic;
 using System.Text;
 using System.IO;
@@ -11,10 +13,6 @@ using Microsoft.Extensions.FileProviders;
 using Microsoft.Extensions.Primitives;
 
 #nullable disable
-
-using __XINFO = Microsoft.Extensions.FileProviders.IFileInfo;
-using __XPROVIDER = Microsoft.Extensions.FileProviders.IFileProvider;
-using __MATCHCASING = System.IO.MatchCasing;
 
 namespace __CODESUGAR_ROOTNAMESPACE__
 {
@@ -215,7 +213,7 @@ namespace __CODESUGAR_ROOTNAMESPACE__
 
             public object GetService(Type serviceType)
             {
-                if (serviceType == typeof(__MATCHCASING)) return __MATCHCASING.CaseSensitive;
+                if (serviceType == typeof(__PATHCASING)) return __PATHCASING.CaseSensitive;
                 if (serviceType == typeof(StringComparison)) return StringComparison.Ordinal;                
                 return null;
             }

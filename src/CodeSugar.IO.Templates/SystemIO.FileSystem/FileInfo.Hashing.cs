@@ -7,8 +7,6 @@ using System.Runtime.CompilerServices;
 
 #nullable disable
 
-using __FINFO = System.IO.FileInfo;
-
 namespace __CODESUGAR_ROOTNAMESPACE__
 {
     partial class CodeSugarExtensions

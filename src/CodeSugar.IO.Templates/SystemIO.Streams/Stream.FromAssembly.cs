@@ -2,12 +2,9 @@
 using System.Text;
 using System.IO;
 using System.Xml.Serialization;
+using System.Diagnostics.CodeAnalysis;
 
 #nullable disable
-
-using __STREAMFUNC = System.Func<System.IO.FileMode, System.IO.Stream>;
-
-using System.Diagnostics.CodeAnalysis;
 
 namespace __CODESUGAR_ROOTNAMESPACE__
 {

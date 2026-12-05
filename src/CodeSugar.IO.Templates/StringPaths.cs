@@ -7,7 +7,6 @@ using System.Runtime.CompilerServices;
 #nullable disable
 
 using __IOPATH = System.IO.Path;
-using __PATHCASING = System.IO.MatchCasing;
 
 namespace __CODESUGAR_ROOTNAMESPACE__
 {
@@ -34,9 +33,7 @@ namespace __CODESUGAR_ROOTNAMESPACE__
             }
         }
 
-        #endregion
-
-        
+        #endregion        
 
         public static bool IsDirectorySeparatorChar(Char character)
         {

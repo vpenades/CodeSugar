@@ -9,7 +9,6 @@ using System.Diagnostics.CodeAnalysis;
 
 #nullable disable
 
-using __STREAM = System.IO.Stream;
 using __BYTESSEGMENT = System.ArraySegment<byte>;
 
 namespace __CODESUGAR_ROOTNAMESPACE__

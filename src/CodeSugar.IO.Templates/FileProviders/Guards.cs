@@ -1,4 +1,6 @@
-﻿using System;
+﻿// GENERATOR_REQUIRES: Microsoft.Extensions.FileProviders.Abstractions
+
+using System;
 using System.Collections.Generic;
 using System.Text;
 using System.IO;
@@ -8,10 +10,6 @@ using System.Runtime.CompilerServices;
 using System.Collections;
 
 #nullable disable
-
-using __XINFO = Microsoft.Extensions.FileProviders.IFileInfo;
-using __XDIRECTORY = Microsoft.Extensions.FileProviders.IDirectoryContents;
-
 
 namespace __CODESUGAR_ROOTNAMESPACE__
 {

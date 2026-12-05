@@ -7,11 +7,7 @@ using System.IO;
 
 using System.Linq;
 
-
 #nullable disable
-
-using __STREAMFUNC = System.Func<System.IO.FileMode, System.IO.Stream>;
-using __STREAMTASK = System.Func<System.IO.FileMode, System.Threading.CancellationToken, System.Threading.Tasks.Task<System.IO.Stream>>;
 
 using __READSTREAM = System.IO.Stream;
 using __WRITESTREAM = System.IO.Stream;

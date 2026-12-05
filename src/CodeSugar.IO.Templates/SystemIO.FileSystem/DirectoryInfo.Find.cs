@@ -8,14 +8,11 @@ using System.Threading.Tasks;
 
 #nullable disable
 
-using __FINFO = System.IO.FileInfo;
 using __FILEFILTER = System.Predicate<System.IO.FileInfo>;
-using __DINFO = System.IO.DirectoryInfo;
 using __DIRECTORYFILTER = System.Predicate<System.IO.DirectoryInfo>;
 using __SEARCHOPTION = System.IO.SearchOption;
 using __PPROGRESS = System.IProgress<int>;
 using __CTOKEN = System.Threading.CancellationToken;
-
 
 namespace __CODESUGAR_ROOTNAMESPACE__
 {

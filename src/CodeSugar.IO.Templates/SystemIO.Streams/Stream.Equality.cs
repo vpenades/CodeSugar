@@ -5,12 +5,8 @@ using System.Xml.Serialization;
 
 #nullable disable
 
-using __FINFO = System.IO.FileInfo;
-using __STREAM = System.IO.Stream;
 using __MEMSTREAM = System.IO.MemoryStream;
 using __BYTESEGMENT = System.ArraySegment<byte>;
-
-using __STREAMFUNC = System.Func<System.IO.FileMode, System.IO.Stream>;
 
 namespace __CODESUGAR_ROOTNAMESPACE__
 {

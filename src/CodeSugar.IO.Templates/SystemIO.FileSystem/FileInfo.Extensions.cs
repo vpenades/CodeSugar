@@ -5,7 +5,6 @@ using System.Linq;
 
 #nullable disable
 
-using __FINFO = System.IO.FileInfo;
 using __IOPATH = System.IO.Path;
 
 namespace __CODESUGAR_ROOTNAMESPACE__

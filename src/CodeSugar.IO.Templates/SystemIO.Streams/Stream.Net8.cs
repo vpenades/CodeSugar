@@ -8,8 +8,6 @@ using System.Threading;
 
 #nullable disable
 
-using __STREAM = System.IO.Stream;
-
 namespace __CODESUGAR_ROOTNAMESPACE__
 {
     partial class CodeSugarExtensions

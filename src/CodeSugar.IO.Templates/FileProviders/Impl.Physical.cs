@@ -1,4 +1,6 @@
-﻿using System;
+﻿// GENERATOR_REQUIRES: Microsoft.Extensions.FileProviders.Abstractions
+
+using System;
 using System.Collections.Generic;
 using System.Text;
 using System.IO;
@@ -10,11 +12,6 @@ using System.Diagnostics.CodeAnalysis;
 using Microsoft.Extensions.FileProviders;
 
 #nullable disable
-
-using __FINFO = System.IO.FileInfo;
-using __DINFO = System.IO.DirectoryInfo;
-using __XINFO = Microsoft.Extensions.FileProviders.IFileInfo;
-using __MATCHCASING = System.IO.MatchCasing;
 
 namespace __CODESUGAR_ROOTNAMESPACE__
 {
@@ -200,8 +197,8 @@ namespace __CODESUGAR_ROOTNAMESPACE__
             public object GetService(Type serviceType)
             {
                 if (serviceType == typeof(__FINFO)) return Info;
-                if (serviceType == typeof(__MATCHCASING)) return __MATCHCASING.PlatformDefault;
-                if (serviceType == typeof(StringComparison)) return __MATCHCASING.PlatformDefault.GetStringComparison();
+                if (serviceType == typeof(__PATHCASING)) return __PATHCASING.PlatformDefault;
+                if (serviceType == typeof(StringComparison)) return __PATHCASING.PlatformDefault.GetStringComparison();
 
                 if (serviceType == typeof(Action<ArraySegment<Byte>>)) return (Action<ArraySegment<Byte>>) _WriteBytes;
 
@@ -287,8 +284,8 @@ namespace __CODESUGAR_ROOTNAMESPACE__
 
             public object GetService(Type serviceType)
             {
-                if (serviceType == typeof(__MATCHCASING)) return __MATCHCASING.PlatformDefault;
-                if (serviceType == typeof(StringComparison)) return __MATCHCASING.PlatformDefault.GetStringComparison();
+                if (serviceType == typeof(__PATHCASING)) return __PATHCASING.PlatformDefault;
+                if (serviceType == typeof(StringComparison)) return __PATHCASING.PlatformDefault.GetStringComparison();
                 if (serviceType == typeof(__DINFO)) return Info;
 
                 return null;

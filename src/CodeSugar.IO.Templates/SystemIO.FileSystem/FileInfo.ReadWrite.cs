@@ -10,10 +10,6 @@ using System.Threading;
 
 #nullable disable
 
-using __FINFO = System.IO.FileInfo;
-
-using __STREAMFUNC = System.Func<System.IO.FileMode, System.IO.Stream>;
-
 namespace __CODESUGAR_ROOTNAMESPACE__
 {
     partial class CodeSugarExtensions    

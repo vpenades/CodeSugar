@@ -6,12 +6,8 @@ using System.Diagnostics.CodeAnalysis;
 
 #nullable disable
 
-using __STREAM = System.IO.Stream;
 using __MEMSTREAM = System.IO.MemoryStream;
 using __BYTESSEGMENT = System.ArraySegment<byte>;
-
-using __STREAMFUNC = System.Func<System.IO.FileMode, System.IO.Stream>;
-using __STREAMTASK = System.Func<System.IO.FileMode, System.Threading.CancellationToken, System.Threading.Tasks.Task<System.IO.Stream>>;
 
 #if __REFERENCES_MICROSOFTIORECYCLABLEMEMORYSTREAM
 using __BIGMEMSTREAM = Microsoft.IO.RecyclableMemoryStream;

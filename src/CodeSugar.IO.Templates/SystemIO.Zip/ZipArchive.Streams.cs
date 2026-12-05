@@ -10,9 +10,6 @@ using System.Threading;
 
 using __ZIPENTRY = System.IO.Compression.ZipArchiveEntry;
 
-using __STREAMFUNC = System.Func<System.IO.FileMode, System.IO.Stream>;
-using __STREAMTASK = System.Func<System.IO.FileMode, System.Threading.CancellationToken, System.Threading.Tasks.Task<System.IO.Stream>>;
-
 namespace __CODESUGAR_ROOTNAMESPACE__
 {
     partial class CodeSugarExtensions    

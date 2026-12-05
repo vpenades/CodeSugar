@@ -4,10 +4,6 @@ using System.IO;
 
 #nullable disable
 
-using __STREAM = System.IO.Stream;
-
-using __STREAMFUNC = System.Func<System.IO.FileMode, System.IO.Stream>;
-
 namespace __CODESUGAR_ROOTNAMESPACE__
 {
     partial class CodeSugarExtensions
