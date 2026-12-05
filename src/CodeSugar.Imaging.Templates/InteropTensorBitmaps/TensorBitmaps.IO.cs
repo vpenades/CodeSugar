@@ -11,8 +11,6 @@ using SixLabors.ImageSharp.PixelFormats;
 
 using __KNOWNFMTS = InteropTypes.Numerics.KnownPixelFormats;
 
-using __STREAMFUNC = System.Func<System.IO.FileMode, System.IO.Stream>;
-
 #nullable disable
 
 namespace __CODESUGAR_ROOTNAMESPACE__

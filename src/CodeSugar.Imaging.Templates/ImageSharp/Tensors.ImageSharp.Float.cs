@@ -12,17 +12,12 @@ using SixLabors.ImageSharp;
 using __SIXLABORS = SixLabors.ImageSharp;
 using __SIXLABORSPIXFMT = SixLabors.ImageSharp.PixelFormats;
 
-using __XY = System.Numerics.Vector2;
-using __XYZ = System.Numerics.Vector3;
-using __XYZW = System.Numerics.Vector4;
-
-using __TENSORSPAN = System.Numerics.Tensors.TensorSpan<float>;
-using __READONLYTENSORSPAN = System.Numerics.Tensors.ReadOnlyTensorSpan<float>;
-
 namespace __CODESUGAR_ROOTNAMESPACE__
 {
     partial class CodeSugarImagingExtensions
     {
+        #if NET10_0_OR_GREATER && __REFERENCES_SYSTEMNUMERICSTENSORS
+
         public static Tensor<float> ToFloatTensor<TPixel>(this Image<TPixel> img)
             where TPixel : unmanaged, __SIXLABORSPIXFMT.IPixel<TPixel>
         {
@@ -205,7 +200,9 @@ namespace __CODESUGAR_ROOTNAMESPACE__
                 case 4: _ReadOnlyTensorSpanBitmap<float, __XYZW>.Create(src).CopyTo(dstBmp, srcIsBGR ? _fromBGRA : _fromRGBA); return;
                 default: throw new ArgumentException("invalid lengths[2] range", nameof(dst));
             }
-        }        
+        }
+
+        #endif
     }
 
 }

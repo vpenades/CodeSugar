@@ -1,4 +1,6 @@
-﻿using System;
+﻿// GENERATOR_REQUIRES: System.Numerics.Tensors
+
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
@@ -11,13 +13,6 @@ using System.Transactions;
 using System.Threading;
 
 #nullable disable
-
-using __RWTENSOR = System.Numerics.Tensors.ITensor;
-using __ROTENSOR = System.Numerics.Tensors.IReadOnlyTensor;
-using __RWTENSORSPANB = System.Numerics.Tensors.TensorSpan<byte>;
-using __ROTENSORSPANB = System.Numerics.Tensors.ReadOnlyTensorSpan<byte>;
-using __RWTENSORSPANF = System.Numerics.Tensors.TensorSpan<float>;
-using __ROTENSORSPANF = System.Numerics.Tensors.ReadOnlyTensorSpan<float>;
 
 namespace __CODESUGAR_ROOTNAMESPACE__
 {

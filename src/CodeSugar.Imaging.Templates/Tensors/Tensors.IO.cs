@@ -1,23 +1,15 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Numerics;
-using System.Numerics.Tensors;
-using System.Runtime.InteropServices;
-using System.Text;
-using System.Buffers;
-using System.Reflection;
-using System.Transactions;
-using System.Threading;
+﻿// GENERATOR_REQUIRES: System.Numerics.Tensors
+
+using System;
 
 #nullable disable
-
-using __STREAMFUNC = System.Func<System.IO.FileMode, System.IO.Stream>;
 
 namespace __CODESUGAR_ROOTNAMESPACE__
 {
     internal static partial class CodeSugarImagingExtensions
     {
+        #if NET10_0_OR_GREATER && __REFERENCES_SYSTEMNUMERICSTENSORS
+
         public static System.Numerics.Tensors.Tensor<Byte> ReadTensorRgbFrom(this __STREAMFUNC stream)
         {
             using(var s = stream.Invoke(System.IO.FileMode.Open))
@@ -58,6 +50,6 @@ namespace __CODESUGAR_ROOTNAMESPACE__
             throw new NotImplementedException("No imaging service found");
         }
 
-
+        #endif
     }
 }

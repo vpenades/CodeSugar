@@ -8,6 +8,9 @@ using System.Text;
 
 namespace __CODESUGAR_ROOTNAMESPACE__
 {
+
+    using __LOGPROGRESSFACTORY = Func<string, __LOGPROGRESS4>;
+
     partial class CodeSugarLoggingExtensions
     {
         /// <summary>
@@ -22,26 +25,26 @@ namespace __CODESUGAR_ROOTNAMESPACE__
             SetSharedLogger(appDomain, name => new _PlainTextConsoleProgressSink(name, infoLevel, errorLevel));
         }
 
-        public static void SetSharedLogger(this AppDomain appDomain, Func<string,__LOGPROGRESS4> logManager)
+        public static void SetSharedLogger(this AppDomain appDomain, __LOGPROGRESSFACTORY logManager)
         {
             #if NET7_0_OR_GREATER
             System.AppContext.SetData(_AppDataKey, logManager);
             #else
-            appDomain.SetData(_AppDataKey, logManager);
+            // under the hood, it points to System.AppContext.SetData
+            appDomain.SetData(_AppDataKey, logManager); 
             #endif            
         }
 
-        internal static bool TryGetSharedLogger(this AppDomain appDomain, out Func<string, __LOGPROGRESS4> logManager)
+        internal static bool TryGetSharedLogger(this AppDomain appDomain, out __LOGPROGRESSFACTORY logManager)
         {
-            logManager = appDomain.GetData(_AppDataKey) as Func<string, __LOGPROGRESS4>;
-            if (logManager != null) return true;
-
             #if NET7_0_OR_GREATER
-            logManager = System.AppContext.GetData(_AppDataKey) as Func<string,__LOGPROGRESS4>;
-            if (logManager != null) return true;
+            logManager = System.AppContext.GetData(_AppDataKey) as __LOGPROGRESSFACTORY;            
+            #else
+            // under the hood, it points to System.AppContext.GetData
+            logManager = appDomain.GetData(_AppDataKey) as __LOGPROGRESSFACTORY;            
             #endif
             
-            return false;                     
+            return logManager != null;
         }
         
 

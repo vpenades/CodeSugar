@@ -5,8 +5,6 @@ using System.Runtime.InteropServices;
 
 #nullable disable
 
-using __SIZE = System.Drawing.Size;
-
 namespace __CODESUGAR_ROOTNAMESPACE__
 {
     partial class CodeSugarImagingExtensions

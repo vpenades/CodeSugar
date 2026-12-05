@@ -11,12 +11,6 @@ using __VECTOR2 = System.Numerics.Vector2;
 using __VECTOR3 = System.Numerics.Vector3;
 using __VECTOR4 = System.Numerics.Vector4;
 
-#if NET
-using __SIZEOFAPI = System.Runtime.CompilerServices.Unsafe;
-#else
-using __SIZEOFAPI = System.Runtime.InteropServices.Marshal;
-#endif
-
 namespace __CODESUGAR_ROOTNAMESPACE__
 {
     partial class CodeSugarNumericsExtensions

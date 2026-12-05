@@ -14,13 +14,12 @@ using SixLabors.ImageSharp.PixelFormats;
 using __SIXLABORS = SixLabors.ImageSharp;
 using __SIXLABORSPIXFMT = SixLabors.ImageSharp.PixelFormats;
 
-using __RWTENSORSPANB = System.Numerics.Tensors.TensorSpan<byte>;
-using __ROTENSORSPANB = System.Numerics.Tensors.ReadOnlyTensorSpan<byte>;
-
 namespace __CODESUGAR_ROOTNAMESPACE__
 {
     partial class CodeSugarImagingExtensions
     {
+        #if NET10_0_OR_GREATER && __REFERENCES_SYSTEMNUMERICSTENSORS
+
         public static bool DangerousTryGetDenseBytesTensor<TPixel>(this Image<TPixel> src, out __RWTENSORSPANB dst)
             where TPixel : unmanaged, IPixel<TPixel>
         {
@@ -51,5 +50,7 @@ namespace __CODESUGAR_ROOTNAMESPACE__
 
             return true;
         }
+
+        #endif
     }
 }

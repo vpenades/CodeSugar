@@ -1,5 +1,7 @@
 ﻿// GENERATOR_REQUIRES: SkiaSharp System.Numerics.Tensors
 
+#if NET10_0_OR_GREATER && __REFERENCES_SYSTEMNUMERICSTENSORS
+
 using System;
 using System.Numerics.Tensors;
 using System.Numerics;
@@ -8,14 +10,12 @@ using SkiaSharp;
 
 #nullable disable
 
-
-using __RWTENSORSPANB = System.Numerics.Tensors.TensorSpan<byte>;
-using __RWTENSORSPANF = System.Numerics.Tensors.TensorSpan<float>;
-
 namespace __CODESUGAR_ROOTNAMESPACE__
 {
     partial class CodeSugarImagingExtensions
     {
+        
+
         public static Tensor<byte> ToRgbTensor(this SKBitmap srcBitmap)
         {
             var span = srcBitmap.DangerousGetPixelsAsTensorSpan().AsReadOnlyTensorSpan();
@@ -144,3 +144,5 @@ namespace __CODESUGAR_ROOTNAMESPACE__
         }        
     }
 }
+
+#endif

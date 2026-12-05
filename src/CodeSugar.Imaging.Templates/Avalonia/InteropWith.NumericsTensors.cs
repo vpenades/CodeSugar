@@ -4,12 +4,12 @@
 
 #if __REFERENCES_SYSTEMNUMERICSTENSORS
 
-using __SIZE = System.Drawing.Size;
-
 namespace __CODESUGAR_ROOTNAMESPACE__
 {
     partial class CodeSugarImagingExtensions
     {
+        #if NET10_0_OR_GREATER && __REFERENCES_SYSTEMNUMERICSTENSORS
+
         public static System.Numerics.Tensors.Tensor<byte> ToTensorRgb24(this Avalonia.Media.Imaging.Bitmap srcBitmap)
         {
             ConvertToRawBitmap(srcBitmap, out var size, out var bpp, out var pixels);
@@ -23,6 +23,8 @@ namespace __CODESUGAR_ROOTNAMESPACE__
 
             return tensor;
         }
+
+        #endif
     }    
 }
 

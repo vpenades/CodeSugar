@@ -10,21 +10,16 @@ using SixLabors.ImageSharp.PixelFormats;
 
 using __SIXLABORS = SixLabors.ImageSharp;
 
-using __SIZE = System.Drawing.Size;
-using __STREAMFUNC = System.Func<System.IO.Stream>;
-
-using __ROTENSOR = System.Numerics.Tensors.IReadOnlyTensor;
-using __ROTENSORSPANF = System.Numerics.Tensors.ReadOnlyTensorSpan<float>;
-using __RWTENSORSPANF = System.Numerics.Tensors.TensorSpan<float>;
-
 namespace __CODESUGAR_ROOTNAMESPACE__
 {
     partial class CodeSugarImagingExtensions
     {
+        #if NET10_0_OR_GREATER && __REFERENCES_SYSTEMNUMERICSTENSORS
+
         public static System.Numerics.Tensors.Tensor<Byte> ImageSharpReadBytesTensor<TPixel>(this __STREAMFUNC streamFunc)
             where TPixel : unmanaged, IPixel<TPixel>
         {
-            using (var s = streamFunc.Invoke())
+            using (var s = streamFunc.Invoke(System.IO.FileMode.Open))
             {
                 var image = SixLabors.ImageSharp.Image.Load<TPixel>(s);
                 return ConvertToBytesTensor(image.Frames.RootFrame.PixelBuffer);
@@ -34,7 +29,7 @@ namespace __CODESUGAR_ROOTNAMESPACE__
         public static System.Numerics.Tensors.Tensor<TPixel> ImageSharpReadTensor<TPixel>(this __STREAMFUNC streamFunc)
             where TPixel : unmanaged, IPixel<TPixel>
         {
-            using (var s = streamFunc.Invoke())
+            using (var s = streamFunc.Invoke(System.IO.FileMode.Open))
             {
                 var image = SixLabors.ImageSharp.Image.Load<TPixel>(s);
                 return ConvertToTensor(image.Frames.RootFrame.PixelBuffer);
@@ -69,6 +64,8 @@ namespace __CODESUGAR_ROOTNAMESPACE__
         public static void ImageSharpSaveTo(this __ROTENSOR tensor, System.IO.FileInfo finfo, bool tensorIsBGR = false)
         {
             ImageSharpAction(tensor, img => img.Save(finfo.FullName), tensorIsBGR);
-        }        
+        }
+
+        #endif
     }
 }

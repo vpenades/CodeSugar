@@ -1,16 +1,9 @@
-﻿using System;
-using System.Buffers;
-using System.Collections.Generic;
-using System.Linq;
+﻿// GENERATOR_REQUIRES: System.Numerics.Tensors
+
+using System;
 using System.Numerics;
 using System.Numerics.Tensors;
-using System.Reflection;
 using System.Runtime.CompilerServices;
-using System.Runtime.InteropServices;
-using System.Security;
-using System.Text;
-using System.Threading;
-using System.Transactions;
 
 #nullable disable
 
@@ -70,7 +63,7 @@ namespace __CODESUGAR_ROOTNAMESPACE__
             }
         }
 
-        public static Tensor<T> CreateTensorBitmapHWC<T>(this System.Drawing.Size rect, int numChannels)
+        public static Tensor<T> CreateTensorBitmapHWC<T>(this __SIZE rect, int numChannels)
             where T:unmanaged
         {
             var buff = new T[rect.Width * rect.Height * numChannels];
@@ -92,7 +85,7 @@ namespace __CODESUGAR_ROOTNAMESPACE__
             }
         }
 
-        public static Tensor<T> CreateTensorBitmapCHW<T>(this System.Drawing.Size rect, int numChannels)
+        public static Tensor<T> CreateTensorBitmapCHW<T>(this __SIZE rect, int numChannels)
             where T : unmanaged
         {
             var buff = new T[rect.Width * rect.Height * numChannels];
@@ -123,7 +116,7 @@ namespace __CODESUGAR_ROOTNAMESPACE__
         /// <param name="bitmapSize">The size of the bitmap</param>
         /// <param name="rowEvaluator">The delegate to query the rows</param>
         /// <returns>true on success</returns>
-        public static bool TryGetBitmapRowEvaluatorHWC<TElement,TPixel>(System.Numerics.Tensors.Tensor<TElement> bitmap, out System.Drawing.Size bitmapSize, out TensorBitmapRowEvalDelegate<TPixel> rowEvaluator)
+        public static bool TryGetBitmapRowEvaluatorHWC<TElement,TPixel>(System.Numerics.Tensors.Tensor<TElement> bitmap, out __SIZE bitmapSize, out TensorBitmapRowEvalDelegate<TPixel> rowEvaluator)
             where TElement : unmanaged
             where TPixel : unmanaged
         {
@@ -240,8 +233,8 @@ namespace __CODESUGAR_ROOTNAMESPACE__
 
                 var xyz = tensor.GetDimensionSpan(0);
                 var tx = xyz[0];
-                var ty = xyz[0];
-                var tz = xyz[0];
+                var ty = xyz[1];
+                var tz = xyz[2];
 
                 #if DEBUG
                 System.Diagnostics.Debug.Assert(TryInferBitmapSize(tx, out var tw, out var th, out var tc, out _) && tw == w && th == h && tc == 1);

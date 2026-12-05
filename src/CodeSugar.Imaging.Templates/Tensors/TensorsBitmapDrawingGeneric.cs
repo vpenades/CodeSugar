@@ -1,27 +1,12 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Numerics;
-using System.Numerics.Tensors;
-using System.Runtime.InteropServices;
-using System.Text;
-using System.Buffers;
-using System.Reflection;
-using System.Transactions;
-using System.Threading;
+﻿// GENERATOR_REQUIRES: System.Numerics.Tensors
+
+using System;
 
 #nullable disable
 
 using __RGB = System.Numerics.Vector3;
 using __RGBA = System.Numerics.Vector4;
 using __RGBP = System.Numerics.Vector4;
-
-using __RWTENSOR = System.Numerics.Tensors.ITensor;
-using __ROTENSOR = System.Numerics.Tensors.IReadOnlyTensor;
-using __RWTENSORSPANB = System.Numerics.Tensors.TensorSpan<byte>;
-using __ROTENSORSPANB = System.Numerics.Tensors.ReadOnlyTensorSpan<byte>;
-using __RWTENSORSPANF = System.Numerics.Tensors.TensorSpan<float>;
-using __ROTENSORSPANF = System.Numerics.Tensors.ReadOnlyTensorSpan<float>;
 
 namespace __CODESUGAR_ROOTNAMESPACE__
 {

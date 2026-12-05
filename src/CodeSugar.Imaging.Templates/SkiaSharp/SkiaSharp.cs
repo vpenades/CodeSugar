@@ -6,8 +6,6 @@ using SkiaSharp;
 
 #nullable disable
 
-using __STREAMFUNC = System.Func<System.IO.FileMode, System.IO.Stream>;
-
 namespace __CODESUGAR_ROOTNAMESPACE__
 {
     partial class CodeSugarImagingExtensions

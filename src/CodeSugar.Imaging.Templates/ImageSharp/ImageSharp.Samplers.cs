@@ -8,8 +8,6 @@ using SixLabors.ImageSharp.PixelFormats;
 
 #nullable disable
 
-using __XY = System.Numerics.Vector2;
-
 namespace __CODESUGAR_ROOTNAMESPACE__
 {
     partial class CodeSugarImagingExtensions
@@ -23,12 +21,12 @@ namespace __CODESUGAR_ROOTNAMESPACE__
         /// <param name="image">The source image</param>
         /// <param name="bilinear">true to enable bilinear filtering</param>
         /// <returns>The sampled pixel, or default value if the coordinates are outside the image</returns>
-        public static Func<__XY, Vector4> GetScaledVector4Sampler<TPixel>(this Image<TPixel> image, bool bilinear = true)
+        public static Func<__XY, __XYZW> GetScaledVector4Sampler<TPixel>(this Image<TPixel> image, bool bilinear = true)
             where TPixel : unmanaged, IPixel<TPixel>
         {
             return bilinear
-                ? (Func<__XY, Vector4>)(p => new _ImageSharpBilinearSampler<TPixel>(image).TryGetScaledVectorSample(p, out var pixel) ? pixel : default)
-                : (Func<__XY, Vector4>)(p => new _ImageSharpStepSampler<TPixel>(image).TryGetScaledVectorSample(p, out var pixel) ? pixel : default);
+                ? (Func<__XY, __XYZW>)(p => new _ImageSharpBilinearSampler<TPixel>(image).TryGetScaledVectorSample(p, out var pixel) ? pixel : default)
+                : (Func<__XY, __XYZW>)(p => new _ImageSharpStepSampler<TPixel>(image).TryGetScaledVectorSample(p, out var pixel) ? pixel : default);
         }
 
         
@@ -50,7 +48,7 @@ namespace __CODESUGAR_ROOTNAMESPACE__
 
             private static readonly __XY _Half = __XY.One / 2;
 
-            public bool TryGetScaledVectorSample(__XY point, out Vector4 pixel)
+            public bool TryGetScaledVectorSample(__XY point, out __XYZW pixel)
             {
                 pixel = default;
 
@@ -98,7 +96,7 @@ namespace __CODESUGAR_ROOTNAMESPACE__
             /// <param name="point">The X,Y coordinates (in pixel space)</param>
             /// <param name="pixel">The sampled result as Vector4</param>
             /// <returns>False if (x, y) is outside image bounds; otherwise true.</returns>
-            public bool TryGetScaledVectorSample(__XY point, out Vector4 pixel)
+            public bool TryGetScaledVectorSample(__XY point, out __XYZW pixel)
             {
                 pixel = default;
 
@@ -128,10 +126,10 @@ namespace __CODESUGAR_ROOTNAMESPACE__
                 var p11 = r[x1].ToPremultipliedVector4();
 
                 // Bilinear interpolation
-                p00 = Vector4.Lerp(p00, p10, dx);
-                p01 = Vector4.Lerp(p01, p11, dx);
+                p00 = __XYZW.Lerp(p00, p10, dx);
+                p01 = __XYZW.Lerp(p01, p11, dx);
 
-                pixel = Vector4.Lerp(p00, p01, dy)._ImageSharpUnpremultiply();
+                pixel = __XYZW.Lerp(p00, p01, dy)._ImageSharpUnpremultiply();
 
                 return true;
             }
@@ -164,7 +162,7 @@ namespace __CODESUGAR_ROOTNAMESPACE__
             /// </summary>
             /// <param name="point">The X,Y coordinates (in pixel space)</param>
             /// <returns>the sampled value</returns>
-            public Vector4 GetScaledVectorSample(__XY point)
+            public __XYZW GetScaledVectorSample(__XY point)
             {
                 // center pixel
                 point -= _Half;
@@ -189,10 +187,10 @@ namespace __CODESUGAR_ROOTNAMESPACE__
                 var p11 = r[x1].ToPremultipliedVector4();
 
                 // Bilinear interpolation
-                p00 = Vector4.Lerp(p00, p10, dx);
-                p01 = Vector4.Lerp(p01, p11, dx);
+                p00 = __XYZW.Lerp(p00, p10, dx);
+                p01 = __XYZW.Lerp(p01, p11, dx);
 
-                return Vector4.Lerp(p00, p01, dy)._ImageSharpUnpremultiply();
+                return __XYZW.Lerp(p00, p01, dy)._ImageSharpUnpremultiply();
             }
 
             public void CopySampleTo<TDstPixel>(__XY point, ref TDstPixel dst)

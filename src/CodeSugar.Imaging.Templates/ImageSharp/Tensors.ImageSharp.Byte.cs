@@ -12,13 +12,14 @@ using SixLabors.ImageSharp;
 using __SIXLABORS = SixLabors.ImageSharp;
 using __SIXLABORSPIXFMT = SixLabors.ImageSharp.PixelFormats;
 
-using __RWTENSORSPANB = System.Numerics.Tensors.TensorSpan<byte>;
-using __ROTENSORSPANB = System.Numerics.Tensors.ReadOnlyTensorSpan<byte>;
+
 
 namespace __CODESUGAR_ROOTNAMESPACE__
 {
     partial class CodeSugarImagingExtensions
     {
+        #if NET10_0_OR_GREATER && __REFERENCES_SYSTEMNUMERICSTENSORS
+
         public static Tensor<byte> ToByteTensor<TPixel>(this Image<TPixel> img)
             where TPixel : unmanaged, __SIXLABORSPIXFMT.IPixel<TPixel>
         {
@@ -30,6 +31,7 @@ namespace __CODESUGAR_ROOTNAMESPACE__
             img.CopyToTensor(srcBmp.AsTensorSpan(), isBgr);
             return srcBmp;
         }
-    }
 
+        #endif
+    }
 }

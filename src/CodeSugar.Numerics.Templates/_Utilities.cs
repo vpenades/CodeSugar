@@ -4,15 +4,7 @@ using System.Diagnostics;
 using System.Numerics;
 using System.Runtime.CompilerServices;
 
-
 #nullable disable
-
-
-#if NET
-using __SIZEOFAPI = System.Runtime.CompilerServices.Unsafe;
-#else
-using __SIZEOFAPI = System.Runtime.InteropServices.Marshal;
-#endif
 
 namespace __CODESUGAR_ROOTNAMESPACE__
 {

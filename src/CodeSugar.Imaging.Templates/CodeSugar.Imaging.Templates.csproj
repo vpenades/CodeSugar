@@ -34,6 +34,11 @@
     <None Include="InteropTensorBitmaps\**\*" />
   </ItemGroup>
 
+	<ItemGroup Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net10.0')) != 'true'">
+		<Compile Remove="Tensors\**\*" />
+		<None Include="Tensors\**\*" />
+	</ItemGroup>
+
 	<ItemGroup>
 		<Compile Update="Tensors\ColorTypes.cs">
 			<DesignTime>True</DesignTime>
@@ -48,9 +53,19 @@
 	</ItemGroup>
 
 	<ItemGroup>
+		<None Update="Tensors\ColorTypes.cs">
+		  <DesignTime>True</DesignTime>
+		  <AutoGen>True</AutoGen>
+		  <DependentUpon>ColorTypes.tt</DependentUpon>
+		</None>
 		<None Update="Tensors\ColorTypes.tt">
 			<LastGenOutput>ColorTypes.cs</LastGenOutput>
 			<Generator>TextTemplatingFileGenerator</Generator>
+		</None>
+		<None Update="Tensors\TensorsBitmapDrawing.cs">
+		  <DesignTime>True</DesignTime>
+		  <AutoGen>True</AutoGen>
+		  <DependentUpon>TensorsBitmapDrawing.tt</DependentUpon>
 		</None>
 		<None Update="Tensors\TensorsBitmapDrawing.tt">
 			<LastGenOutput>TensorsBitmapDrawing.cs</LastGenOutput>

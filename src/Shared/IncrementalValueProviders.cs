@@ -60,6 +60,15 @@ namespace CodeSugar
 
         #endregion
 
+        #region target framework
+
+        public static IncrementalValueProvider<string?> GetTargetFrameworkProvider(this IncrementalGeneratorInitializationContext context)
+        {
+            return context.AnalyzerConfigOptionsProvider.Select(static (provider, _) => provider.GlobalOptions.TryGetValue("build_property.TargetFramework", out string? targetFramework) ? targetFramework : null);
+        }
+
+        #endregion
+
         #region LanguageVersion
 
         public static IncrementalValueProvider<LanguageVersion> GetLanguageVersionProvider(this IncrementalGeneratorInitializationContext context)

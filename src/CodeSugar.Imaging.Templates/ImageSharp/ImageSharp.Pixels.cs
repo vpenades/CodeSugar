@@ -7,8 +7,6 @@ using SixLabors.ImageSharp.PixelFormats;
 
 #nullable disable
 
-using __XYZ = System.Numerics.Vector3;
-using __XYZW = System.Numerics.Vector4;
 
 using __SIXLABORS = SixLabors.ImageSharp;
 using __SIXLABORSPIXFMT = SixLabors.ImageSharp.PixelFormats;

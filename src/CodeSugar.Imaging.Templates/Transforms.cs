@@ -5,8 +5,6 @@ using System.Runtime.CompilerServices;
 
 #nullable disable
 
-using __XY = System.Numerics.Vector2;
-
 namespace __CODESUGAR_ROOTNAMESPACE__
 {
     internal static partial class CodeSugarImagingExtensions

@@ -35,6 +35,7 @@
 		<Compile Include="$(MSBuildThisFileDirectory)\Shared\EmbeddedTemplates.cs" Link="Shared\EmbeddedTemplates.cs" />
 		<Compile Include="$(MSBuildThisFileDirectory)\Shared\TemplateCodeProcessor.cs" Link="Shared\TemplateCodeProcessor.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)\Shared\IncrementalValueProviders.cs" Link="Shared\IncrementalValueProviders.cs" />
+		<Compile Include="$(MSBuildThisFileDirectory)\Shared\TargetFrameworkInfo.cs" Link="Shared\TargetFrameworkInfo.cs" />
   </ItemGroup>
 
   <ItemGroup>

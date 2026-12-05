@@ -11,19 +11,12 @@ using System.Numerics;
 using __SIXLABORS = SixLabors.ImageSharp;
 using __SIXLABORSPIXFMT = SixLabors.ImageSharp.PixelFormats;
 
-using __RWTENSOR = System.Numerics.Tensors.ITensor;
-using __ROTENSOR = System.Numerics.Tensors.IReadOnlyTensor;
-using __ROTENSORSPANF = System.Numerics.Tensors.ReadOnlyTensorSpan<float>;
-using __RWTENSORSPANF = System.Numerics.Tensors.TensorSpan<float>;
-
-using __XY = System.Numerics.Vector2;
-using __XYZ = System.Numerics.Vector3;
-using __XYZW = System.Numerics.Vector4;
-
 namespace __CODESUGAR_ROOTNAMESPACE__
 {
     partial class CodeSugarImagingExtensions
     {
+        #if NET10_0_OR_GREATER && __REFERENCES_SYSTEMNUMERICSTENSORS
+
         public static void ImageSharpAction(this __ROTENSOR tensor, Action<__SIXLABORS.Image> imageAction, bool tensorIsBGR = false)
         {
             GuardIsBitmap(tensor, false);
@@ -287,6 +280,8 @@ namespace __CODESUGAR_ROOTNAMESPACE__
 
             throw new ArgumentException($"{dst.GetType().Name} not implemented", nameof(dst));
         }
+
+        #endif
     }
 
 }

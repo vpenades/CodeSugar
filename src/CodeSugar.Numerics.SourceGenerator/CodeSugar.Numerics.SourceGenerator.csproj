@@ -3,6 +3,7 @@
   <Import Project="..\Generator.props"/>
 
   <ItemGroup>
+		<EmbeddedResource Include="..\CodeSugar.Numerics.Templates\Properties\*.cs" LinkBase="Templates" />
     <EmbeddedResource Include="..\CodeSugar.Numerics.Templates\*.cs" LinkBase="Templates\Vectors" />
 		<EmbeddedResource Include="..\CodeSugar.Numerics.Templates\Vectors\*.cs" LinkBase="Templates\Vectors" />
     <EmbeddedResource Include="..\CodeSugar.Numerics.Templates\Matrices\*.cs" LinkBase="Templates\Matrices" />    

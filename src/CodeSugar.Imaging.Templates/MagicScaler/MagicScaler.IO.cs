@@ -6,10 +6,6 @@ using PhotoSauce.MagicScaler;
 
 #nullable disable
 
-using __SIZE = System.Drawing.Size;
-
-using __STREAMFUNC = System.Func<System.IO.FileMode, System.IO.Stream>;
-
 namespace __CODESUGAR_ROOTNAMESPACE__
 {
     partial class CodeSugarImagingExtensions
@@ -35,7 +31,7 @@ namespace __CODESUGAR_ROOTNAMESPACE__
             bitmapSize = new __SIZE(srcImg.Width, srcImg.Height);
 
             // Determine the number of channels from the format
-            channels = GetMagicScalerChannelCount(srcImg.Format);
+            channels = _GetMagicScalerChannelCount(srcImg.Format);
             if (channels < 1) throw new NotSupportedException($"Pixel format {srcImg.Format} is not supported");
 
             var rowStride = bitmapSize.Width * channels;
@@ -68,7 +64,7 @@ namespace __CODESUGAR_ROOTNAMESPACE__
             }            
         }
 
-        #if __REFERENCES_SYSTEMNUMERICSTENSORS
+        #if NET10_0_OR_GREATER && __REFERENCES_SYSTEMNUMERICSTENSORS
 
         public static System.Numerics.Tensors.Tensor<TElement> MagicScalerReadTensor<TElement>(this __STREAMFUNC streamFunc, ProcessImageSettings settings, out Guid pixelFormat)
             where TElement:unmanaged

@@ -1,4 +1,6 @@
-﻿using System;
+﻿// GENERATOR_REQUIRES: System.Numerics.Tensors
+
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
@@ -12,15 +14,11 @@ using System.Threading;
 
 #nullable disable
 
-using __XYZ = System.Numerics.Vector3;
-using __TENSOR = System.Numerics.Tensors.Tensor<float>;
-using __TENSORSPAN = System.Numerics.Tensors.TensorSpan<float>;
-
 namespace __CODESUGAR_ROOTNAMESPACE__
 {
     internal static partial class CodeSugarImagingExtensions
     {
-        public static void DrawRgbPixelsOverRgb(this __TENSORSPAN dstBitmap, System.Numerics.Matrix3x2 srcTransform, System.Numerics.Tensors.ITensor srcBitmap, bool useBilinear)
+        public static void DrawRgbPixelsOverRgb(this __TENSORSPAN dstBitmap, System.Numerics.Matrix3x2 srcTransform, __ITENSOR srcBitmap, bool useBilinear)
         {
             switch (srcBitmap)
             {

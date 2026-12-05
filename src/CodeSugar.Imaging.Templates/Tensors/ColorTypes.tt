@@ -28,8 +28,6 @@ using __VECTOR8 = System.Runtime.Intrinsics.Vector256<float>;
 using __VECTOR16 = System.Runtime.Intrinsics.Vector512<float>;
 
 using __MMARSHALL = System.Runtime.InteropServices.MemoryMarshal;
-using __XYZ = System.Numerics.Vector3;
-using __XYZW = System.Numerics.Vector4;
 
 namespace __CODESUGAR_ROOTNAMESPACE__
 {

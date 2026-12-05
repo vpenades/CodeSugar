@@ -1,4 +1,6 @@
-﻿using System;
+﻿// GENERATOR_REQUIRES: System.Numerics.Tensors
+
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -9,19 +11,11 @@ using System.Numerics.Tensors;
 
 using __TENSORS = System.Numerics.Tensors;
 
-
-#if NET
-using __SIZEOFAPI = System.Runtime.CompilerServices.Unsafe;
-#else
-using __SIZEOFAPI = System.Runtime.InteropServices.Marshal;
-#endif
-
-
 namespace __CODESUGAR_ROOTNAMESPACE__
 {
     internal static partial class CodeSugarNumericsExtensions
     {
-        #if NET8_0_OR_GREATER
+        #if NET10_0_OR_GREATER
 
         /// <summary>
         /// checks whether the given tensor has non default strides
@@ -29,7 +23,7 @@ namespace __CODESUGAR_ROOTNAMESPACE__
         /// <typeparam name="T"></typeparam>
         /// <param name="tensor"></param>
         /// <returns>true if the tensor has strides</returns>
-        public static bool IsStrided(this __TENSORS.ITensor tensor)
+        public static bool IsStrided(this __RWTENSOR tensor)
         {
             return _IsStrided(tensor.FlattenedLength, tensor.Lengths, tensor.Strides);
         }

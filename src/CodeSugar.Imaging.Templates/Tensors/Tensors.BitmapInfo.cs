@@ -1,24 +1,16 @@
-﻿using System;
-using System.Buffers;
-using System.Collections.Generic;
-using System.Linq;
-using System.Numerics;
+﻿// GENERATOR_REQUIRES: System.Numerics.Tensors
+
+using System;
 using System.Numerics.Tensors;
-using System.Reflection;
 using System.Runtime.CompilerServices;
-using System.Runtime.InteropServices;
-using System.Text;
-using System.Threading;
-using System.Transactions;
 
 #nullable disable
-
 
 namespace __CODESUGAR_ROOTNAMESPACE__
 {
     internal static partial class CodeSugarImagingExtensions
     {
-        public static void GuardIsBitmap(this IReadOnlyTensor tensor, bool requireHWC = true, [CallerArgumentExpression(nameof(tensor))] string name = null)
+        public static void GuardIsBitmap(this __ROTENSOR tensor, bool requireHWC = true, [CallerArgumentExpression(nameof(tensor))] string name = null)
         {            
             if (!TryInferBitmapSize(tensor, out _, out _, out _, out var isCHW))
             {                
@@ -76,7 +68,7 @@ namespace __CODESUGAR_ROOTNAMESPACE__
         /// <summary>
         /// Checks if the tensor can be reinterpreted as an image
         /// </summary>
-        public static bool TryInferBitmapSize(this IReadOnlyTensor tensor, out nint width, out nint height, out nint channels, out bool isCHW)
+        public static bool TryInferBitmapSize(this __ROTENSOR tensor, out nint width, out nint height, out nint channels, out bool isCHW)
         {
             if (tensor == null || tensor.IsEmpty) { width = height = channels = 0; isCHW = false; return false; }
             return _TryInferBitmapSize(tensor.Lengths, tensor.Strides, out width, out height, out channels, out isCHW);

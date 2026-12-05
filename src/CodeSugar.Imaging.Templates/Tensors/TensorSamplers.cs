@@ -1,11 +1,10 @@
-﻿using System;
+﻿// GENERATOR_REQUIRES: System.Numerics.Tensors
+
+using System;
 using System.Numerics;
-using System.Diagnostics;
-using System.Runtime.CompilerServices;
 
 #nullable disable
 
-using __XY = System.Numerics.Vector2;
 using __RGB = System.Numerics.Vector3;
 using __RGBA = System.Numerics.Vector4;
 using __RGBP = System.Numerics.Vector4;

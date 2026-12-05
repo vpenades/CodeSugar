@@ -9,9 +9,6 @@ using SixLabors.ImageSharp.PixelFormats;
 
 using __SIXLABORS = SixLabors.ImageSharp;
 
-using __SIZE = System.Drawing.Size;
-using __STREAMFUNC = System.Func<System.IO.Stream>;
-
 #if NET
 using __SIZEOFAPI = System.Runtime.CompilerServices.Unsafe;
 #else
@@ -25,7 +22,7 @@ namespace __CODESUGAR_ROOTNAMESPACE__
         public static void ImageSharpReadRawBitmap<TPixel>(this __STREAMFUNC streamFunc, out __SIZE bitmapSize, out byte[] bitmapPixels)
             where TPixel : unmanaged, IPixel<TPixel>
         {
-            using (var s = streamFunc.Invoke())
+            using (var s = streamFunc.Invoke(System.IO.FileMode.Open))
             {
                 var image = SixLabors.ImageSharp.Image.Load<TPixel>(s);
                 ConvertToRawBitmap(image.Frames.RootFrame.PixelBuffer, out bitmapSize, out bitmapPixels);
@@ -35,7 +32,7 @@ namespace __CODESUGAR_ROOTNAMESPACE__
         public static (__SIZE size, TPixel[] pixels) ImageSharpReadRawBitmap<TPixel>(this __STREAMFUNC streamFunc)
             where TPixel : unmanaged, IPixel<TPixel>
         {
-            using (var s = streamFunc.Invoke())
+            using (var s = streamFunc.Invoke(System.IO.FileMode.Open))
             {
                 var image = SixLabors.ImageSharp.Image.Load<TPixel>(s);
                 return ConvertToRawBitmap(image.Frames.RootFrame.PixelBuffer);

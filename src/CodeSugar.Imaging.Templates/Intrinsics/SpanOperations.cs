@@ -21,10 +21,6 @@ using __DSTXYZ = System.Span<System.Numerics.Vector3>;
 using __RCXYZW = System.ReadOnlySpan<System.Numerics.Vector4>;
 using __DSTXYZW = System.Span<System.Numerics.Vector4>;
 
-using __XYZ = System.Numerics.Vector3;
-using __XYZW = System.Numerics.Vector4;
-
-
 namespace __CODESUGAR_ROOTNAMESPACE__
 {
     internal static partial class CodeSugarImagingExtensions
