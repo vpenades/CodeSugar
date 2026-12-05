@@ -30,7 +30,7 @@ namespace __CODESUGAR_ROOTNAMESPACE__
             return srcBmp;
         }        
 
-        public static void CopyToTensor(this Image src, System.Numerics.Matrix3x2 srcXform, __TENSORSPAN dst, bool dstIsBGR = false)
+        public static void CopyToTensor(this Image src, System.Numerics.Matrix3x2 srcXform, __RWTENSORSPANF dst, bool dstIsBGR = false)
         {
             switch (src)
             {
@@ -69,13 +69,13 @@ namespace __CODESUGAR_ROOTNAMESPACE__
             }
         }        
 
-        public static Image<TPixel> ToImageSharp<TPixel>(this __TENSORSPAN tensor, bool tensorIsBGR = false)
+        public static Image<TPixel> ToImageSharp<TPixel>(this __RWTENSORSPANF tensor, bool tensorIsBGR = false)
             where TPixel : unmanaged, __SIXLABORSPIXFMT.IPixel<TPixel>
         {
             return tensor.AsReadOnlyTensorSpan().ToImageSharp<TPixel>(tensorIsBGR);
         }
 
-        public static Image<TPixel> ToImageSharp<TPixel>(this __READONLYTENSORSPAN tensor, bool tensorIsBGR = false)
+        public static Image<TPixel> ToImageSharp<TPixel>(this __ROTENSORSPANF tensor, bool tensorIsBGR = false)
             where TPixel : unmanaged, __SIXLABORSPIXFMT.IPixel<TPixel>
         {
             tensor = tensor.SqueezeIfRequired();
@@ -88,18 +88,18 @@ namespace __CODESUGAR_ROOTNAMESPACE__
             return img;
         }
 
-        public static void CopyToImageSharp(this __TENSORSPAN src, Image dst, bool srcIsBGR = false)
+        public static void CopyToImageSharp(this __RWTENSORSPANF src, Image dst, bool srcIsBGR = false)
         {
             CopyToImageSharp(src.AsReadOnlyTensorSpan(), dst, srcIsBGR);
         }        
 
-        public static void CopyToImageSharp<TPixel>(this __TENSORSPAN src, Image<TPixel> dst, bool srcIsBGR = false)
+        public static void CopyToImageSharp<TPixel>(this __RWTENSORSPANF src, Image<TPixel> dst, bool srcIsBGR = false)
             where TPixel : unmanaged, __SIXLABORSPIXFMT.IPixel<TPixel>
         {
             CopyToImageSharp(src.AsReadOnlyTensorSpan(), dst, srcIsBGR);
         }
 
-        public static void CopyToImageSharp(this __READONLYTENSORSPAN src, Image dst, bool srcIsBGR = false)
+        public static void CopyToImageSharp(this __ROTENSORSPANF src, Image dst, bool srcIsBGR = false)
         {
             switch (dst)
             {
@@ -138,7 +138,7 @@ namespace __CODESUGAR_ROOTNAMESPACE__
             }
         }
 
-        public static void CopyToImageSharp<TPixel>(this __READONLYTENSORSPAN src, Image<TPixel> dst, bool srcIsBGR = false)
+        public static void CopyToImageSharp<TPixel>(this __ROTENSORSPANF src, Image<TPixel> dst, bool srcIsBGR = false)
             where TPixel : unmanaged, __SIXLABORSPIXFMT.IPixel<TPixel>
         {
             GuardNotNullOrEmpty(dst);

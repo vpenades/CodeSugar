@@ -14,14 +14,14 @@ namespace __CODESUGAR_ROOTNAMESPACE__
     {
         #if NET10_0_OR_GREATER && __REFERENCES_SYSTEMNUMERICSTENSORS
 
-        public static void CopyPixelsToTensor(this MAGICSCALER.IPixelSource srcImg, __TENSORSPAN tensor)
+        public static void CopyPixelsToTensor(this MAGICSCALER.IPixelSource srcImg, __RWTENSORSPANF tensor)
         {
             var normalized = __XYZ.One / 255f;
 
             CopyPixelsToTensor(srcImg, tensor, normalized, __XYZ.Zero);
         }
 
-        public static void CopyPixelsToTensor(this MAGICSCALER.IPixelSource srcImg, __TENSORSPAN tensor, __XYZ mul, __XYZ add)
+        public static void CopyPixelsToTensor(this MAGICSCALER.IPixelSource srcImg, __RWTENSORSPANF tensor, __XYZ mul, __XYZ add)
         {
             int width = srcImg.Width;
             int height = srcImg.Height;

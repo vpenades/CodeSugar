@@ -18,7 +18,7 @@ namespace __CODESUGAR_ROOTNAMESPACE__
 {
     internal static partial class CodeSugarImagingExtensions
     {
-        public static void DrawRgbPixelsOverRgb(this __TENSORSPAN dstBitmap, System.Numerics.Matrix3x2 srcTransform, __ITENSOR srcBitmap, bool useBilinear)
+        public static void DrawRgbPixelsOverRgb(this __RWTENSORSPANF dstBitmap, System.Numerics.Matrix3x2 srcTransform, __RWTENSOR srcBitmap, bool useBilinear)
         {
             switch (srcBitmap)
             {
@@ -39,12 +39,12 @@ namespace __CODESUGAR_ROOTNAMESPACE__
             }
         }
 
-        public static void ApplyMultiplyAddToPixelElements(this __TENSOR tensor, __XYZ mul, __XYZ add)
+        public static void ApplyMultiplyAddToPixelElements(this __RWTENSORF tensor, __XYZ mul, __XYZ add)
         {
             tensor.AsTensorSpan().ApplyMultiplyAddToPixelElements(mul, add);
         }
 
-        public static void ApplyMultiplyAddToPixelElements(this __TENSORSPAN tensor, __XYZ mul, __XYZ add)
+        public static void ApplyMultiplyAddToPixelElements(this __RWTENSORSPANF tensor, __XYZ mul, __XYZ add)
         {
             tensor = tensor.SqueezeIfRequired();
 
