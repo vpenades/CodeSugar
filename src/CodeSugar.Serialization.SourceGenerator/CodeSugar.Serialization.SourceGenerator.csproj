@@ -3,6 +3,9 @@
   <Import Project="..\Generator.props"/>
 
 	<ItemGroup>
+		<EmbeddedResource Include="..\CodeSugar.Serialization.Templates\Properties\*.cs" LinkBase="Templates" />
+		
+		<EmbeddedResource Include="..\CodeSugar.Serialization.Templates\*.cs" LinkBase="Templates\Binary" />
 		<EmbeddedResource Include="..\CodeSugar.Serialization.Templates\Binary\*.cs" LinkBase="Templates\Binary" />
 	</ItemGroup>
 

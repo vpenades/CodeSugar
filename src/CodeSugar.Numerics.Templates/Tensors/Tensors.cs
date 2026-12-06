@@ -9,8 +9,6 @@ using System.Numerics.Tensors;
 
 #nullable disable
 
-using __TENSORS = System.Numerics.Tensors;
-
 namespace __CODESUGAR_ROOTNAMESPACE__
 {
     internal static partial class CodeSugarNumericsExtensions

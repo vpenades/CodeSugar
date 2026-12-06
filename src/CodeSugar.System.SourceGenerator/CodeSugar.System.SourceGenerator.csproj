@@ -4,7 +4,10 @@
 
   <ItemGroup>
     <EmbeddedResource Include="..\CodeSugar.System.Templates\**\*.cs" LinkBase="Templates\System" />
-    <EmbeddedResource Remove="..\CodeSugar.System.Templates\obj\**" />
+    
+		<EmbeddedResource Remove="..\CodeSugar.System.Templates\IProgress.Log.cs" LinkBase="Templates\System" />
+
+		<EmbeddedResource Remove="..\CodeSugar.System.Templates\obj\**" />
   </ItemGroup>
 
   <PropertyGroup>

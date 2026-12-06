@@ -6,48 +6,43 @@ using System.Numerics;
 
 #nullable disable
 
-using __ONNX = Microsoft.ML.OnnxRuntime;
-using __ONNXTENSORS = Microsoft.ML.OnnxRuntime.Tensors;
-
-using __NAMEDVALUE = Microsoft.ML.OnnxRuntime.NamedOnnxValue;
-using __NODEMETADATA = Microsoft.ML.OnnxRuntime.NodeMetadata;
 
 namespace __CODESUGAR_ROOTNAMESPACE__
 {
     internal static partial class CodeSugarNumericsExtensions
     {
-        public static __ONNXTENSORS.DenseTensor<T> AsOnnxDenseTensor<T>(this __NAMEDVALUE nvalue)
+        public static __ONNXTENSORS.DenseTensor<T> AsOnnxDenseTensor<T>(this __ONNXNAMEDVALUE nvalue)
         {
             if (nvalue.Value is __ONNXTENSORS.DenseTensor<T> dtensor) return dtensor;
 
             return nvalue.AsTensor<T>().ToDenseTensor();
         }
 
-        public static __NAMEDVALUE CreateNamedOnnxValue(this __NODEMETADATA metadata, string name, ReadOnlySpan<int> dimensions)
+        public static __ONNXNAMEDVALUE CreateNamedOnnxValue(this __ONNXNODEMETADATA metadata, string name, ReadOnlySpan<int> dimensions)
         {
             Span<int> dims = stackalloc int[metadata.Dimensions.Length];
             metadata.InstantiateDimensions(dimensions, dims);
 
-            if (metadata.ElementType == typeof(Boolean)) return __NAMEDVALUE.CreateFromTensor(name, new __ONNXTENSORS.DenseTensor<Boolean>(dims));
-            if (metadata.ElementType == typeof(Char)) return __NAMEDVALUE.CreateFromTensor(name, new __ONNXTENSORS.DenseTensor<Char>(dims));
+            if (metadata.ElementType == typeof(Boolean)) return __ONNXNAMEDVALUE.CreateFromTensor(name, new __ONNXTENSORS.DenseTensor<Boolean>(dims));
+            if (metadata.ElementType == typeof(Char)) return __ONNXNAMEDVALUE.CreateFromTensor(name, new __ONNXTENSORS.DenseTensor<Char>(dims));
 
-            if (metadata.ElementType == typeof(SByte)) return __NAMEDVALUE.CreateFromTensor(name, new __ONNXTENSORS.DenseTensor<SByte>(dims));
-            if (metadata.ElementType == typeof(Byte)) return __NAMEDVALUE.CreateFromTensor(name, new __ONNXTENSORS.DenseTensor<Byte>(dims));
+            if (metadata.ElementType == typeof(SByte)) return __ONNXNAMEDVALUE.CreateFromTensor(name, new __ONNXTENSORS.DenseTensor<SByte>(dims));
+            if (metadata.ElementType == typeof(Byte)) return __ONNXNAMEDVALUE.CreateFromTensor(name, new __ONNXTENSORS.DenseTensor<Byte>(dims));
 
-            if (metadata.ElementType == typeof(Int16)) return __NAMEDVALUE.CreateFromTensor(name, new __ONNXTENSORS.DenseTensor<Int16>(dims));
-            if (metadata.ElementType == typeof(UInt16)) return __NAMEDVALUE.CreateFromTensor(name, new __ONNXTENSORS.DenseTensor<UInt16>(dims));
+            if (metadata.ElementType == typeof(Int16)) return __ONNXNAMEDVALUE.CreateFromTensor(name, new __ONNXTENSORS.DenseTensor<Int16>(dims));
+            if (metadata.ElementType == typeof(UInt16)) return __ONNXNAMEDVALUE.CreateFromTensor(name, new __ONNXTENSORS.DenseTensor<UInt16>(dims));
 
-            if (metadata.ElementType == typeof(Int32)) return __NAMEDVALUE.CreateFromTensor(name, new __ONNXTENSORS.DenseTensor<Int32>(dims));
-            if (metadata.ElementType == typeof(UInt32)) return __NAMEDVALUE.CreateFromTensor(name, new __ONNXTENSORS.DenseTensor<UInt32>(dims));
+            if (metadata.ElementType == typeof(Int32)) return __ONNXNAMEDVALUE.CreateFromTensor(name, new __ONNXTENSORS.DenseTensor<Int32>(dims));
+            if (metadata.ElementType == typeof(UInt32)) return __ONNXNAMEDVALUE.CreateFromTensor(name, new __ONNXTENSORS.DenseTensor<UInt32>(dims));
 
-            if (metadata.ElementType == typeof(Int64)) return __NAMEDVALUE.CreateFromTensor(name, new __ONNXTENSORS.DenseTensor<Int64>(dims));
-            if (metadata.ElementType == typeof(UInt64)) return __NAMEDVALUE.CreateFromTensor(name, new __ONNXTENSORS.DenseTensor<UInt64>(dims));
+            if (metadata.ElementType == typeof(Int64)) return __ONNXNAMEDVALUE.CreateFromTensor(name, new __ONNXTENSORS.DenseTensor<Int64>(dims));
+            if (metadata.ElementType == typeof(UInt64)) return __ONNXNAMEDVALUE.CreateFromTensor(name, new __ONNXTENSORS.DenseTensor<UInt64>(dims));
 
             #if NET5_0_OR_GREATER
-            if (metadata.ElementType == typeof(Half)) return __NAMEDVALUE.CreateFromTensor(name, new __ONNXTENSORS.DenseTensor<Half>(dims));
+            if (metadata.ElementType == typeof(Half)) return __ONNXNAMEDVALUE.CreateFromTensor(name, new __ONNXTENSORS.DenseTensor<Half>(dims));
             #endif
-            if (metadata.ElementType == typeof(Single)) return __NAMEDVALUE.CreateFromTensor(name, new __ONNXTENSORS.DenseTensor<Single>(dims));
-            if (metadata.ElementType == typeof(Double)) return __NAMEDVALUE.CreateFromTensor(name, new __ONNXTENSORS.DenseTensor<Double>(dims));
+            if (metadata.ElementType == typeof(Single)) return __ONNXNAMEDVALUE.CreateFromTensor(name, new __ONNXTENSORS.DenseTensor<Single>(dims));
+            if (metadata.ElementType == typeof(Double)) return __ONNXNAMEDVALUE.CreateFromTensor(name, new __ONNXTENSORS.DenseTensor<Double>(dims));
 
             throw new NotImplementedException(metadata.ElementType.ToString());
         }        
@@ -55,7 +50,7 @@ namespace __CODESUGAR_ROOTNAMESPACE__
         /// <summary>
         /// Fills <paramref name="instanceDimensions"/> with valid, non negative dimensions
         /// </summary>
-        public static void InstantiateDimensions(this __NODEMETADATA metadata, ReadOnlySpan<int> fallbackDimensions, Span<nint> instanceDimensions)
+        public static void InstantiateDimensions(this __ONNXNODEMETADATA metadata, ReadOnlySpan<int> fallbackDimensions, Span<nint> instanceDimensions)
         {
             if (metadata == null) throw new ArgumentNullException(nameof(metadata));
 
@@ -73,7 +68,7 @@ namespace __CODESUGAR_ROOTNAMESPACE__
         /// <summary>
         /// Fills <paramref name="instanceDimensions"/> with valid, non negative dimensions
         /// </summary>
-        public static void InstantiateDimensions(this __NODEMETADATA metadata, ReadOnlySpan<int> fallbackDimensions, Span<int> instanceDimensions)
+        public static void InstantiateDimensions(this __ONNXNODEMETADATA metadata, ReadOnlySpan<int> fallbackDimensions, Span<int> instanceDimensions)
         {
             if (metadata == null) throw new ArgumentNullException(nameof(metadata));
 
@@ -90,7 +85,7 @@ namespace __CODESUGAR_ROOTNAMESPACE__
 
         
         #if NET10_0_OR_GREATER && __REFERENCES_SYSTEMNUMERICSTENSORS
-        public static __RWTENSOR CreateITensor(this __NODEMETADATA metadata, ReadOnlySpan<int> dimensions)
+        public static __RWTENSOR CreateITensor(this __ONNXNODEMETADATA metadata, ReadOnlySpan<int> dimensions)
         {
             Span<nint> dims = stackalloc nint[metadata.Dimensions.Length];
             metadata.InstantiateDimensions(dimensions, dims);

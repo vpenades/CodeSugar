@@ -6,8 +6,6 @@ using System.Runtime.CompilerServices;
 
 #nullable disable
 
-using __RTINTEROPSVCS = System.Runtime.InteropServices;
-
 namespace __CODESUGAR_ROOTNAMESPACE__
 {
     partial class CodeSugarForSystem

@@ -17,12 +17,6 @@ using __WRITEABLEBLOCK_ARRAY = System.ArraySegment<byte>;
 using __READABLEBLOCK__STREAM = System.IO.Stream;
 using __WRITEABLEBLOCK__STREAM = System.IO.Stream;
 
-#if NET
-using __SIZEOFAPI = System.Runtime.CompilerServices.Unsafe;
-#else
-using __SIZEOFAPI = System.Runtime.InteropServices.Marshal;
-#endif
-
 namespace __CODESUGAR_ROOTNAMESPACE__
 {
     internal static partial class CodeSugarSerializationExtensions

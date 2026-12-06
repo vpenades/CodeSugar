@@ -37,6 +37,7 @@ namespace CodeSugar
             throw new NotImplementedException();
         }
 
+        /*
         [Test]
         public void TestInterfaceAccess()
         {
@@ -45,6 +46,6 @@ namespace CodeSugar
 
             this.LogWarn("warning");
             this.LogWarn<IProgress<string>>("warning");
-        }
+        }*/
     }
 }

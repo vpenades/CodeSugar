@@ -1,13 +1,9 @@
-﻿using System;
+﻿// GENERATOR_REQUIRES: Microsoft.ML.OnnxRuntime.Managed
+
+using System;
 using System.Linq;
 
 #nullable disable
-
-using __ONNX = Microsoft.ML.OnnxRuntime;
-using __ONNXTENSORS = Microsoft.ML.OnnxRuntime.Tensors;
-
-using __NAMEDVALUE = Microsoft.ML.OnnxRuntime.NamedOnnxValue;
-using __TENSORBASE = Microsoft.ML.OnnxRuntime.Tensors.TensorBase;
 
 namespace __CODESUGAR_ROOTNAMESPACE__
 {
@@ -19,14 +15,14 @@ namespace __CODESUGAR_ROOTNAMESPACE__
         /// <param name="tensor">the input tensor</param>
         /// <param name="index">the dimensionIndex</param>
         /// <returns></returns>
-        public static int GetLength(this __TENSORBASE tensor, int dimensionIndex)
+        public static int GetLength(this __ONNXTENSORBASE tensor, int dimensionIndex)
         {
             var dims = tensor.GetDimensions();
             if (dims.Length <= dimensionIndex) return 0;
             return dims[dimensionIndex];
         }
 
-        public static ReadOnlySpan<int> GetDimensions(this __TENSORBASE tensor)
+        public static ReadOnlySpan<int> GetDimensions(this __ONNXTENSORBASE tensor)
         {
             switch (tensor)
             {
@@ -56,7 +52,7 @@ namespace __CODESUGAR_ROOTNAMESPACE__
             }
         }           
 
-        public static bool TryCopyTo(this __TENSORBASE src, __TENSORBASE dst)
+        public static bool TryCopyTo(this __ONNXTENSORBASE src, __ONNXTENSORBASE dst)
         {
             if (!src.GetDimensions().SequenceEqual(dst.GetDimensions())) return false;
 
@@ -75,42 +71,42 @@ namespace __CODESUGAR_ROOTNAMESPACE__
             return false;
         }
 
-        public static __ONNX.NodeMetadata CreateNodeMetadata(this __TENSORBASE tensor)
+        public static __ONNXNODEMETADATA CreateNodeMetadata(this __ONNXTENSORBASE tensor)
         {
             var arg0 = __ONNX.OnnxValueType.ONNX_TYPE_TENSOR;
             var arg1 = tensor.GetDimensions().ToArray();
             var arg2 = new string[arg1.Length];
             var arg3 = tensor.GetElementType();
 
-            var metadata = Activator.CreateInstance(typeof(__ONNX.NodeMetadata), arg0, arg1, arg2, arg3) as __ONNX.NodeMetadata;
+            var metadata = Activator.CreateInstance(typeof(__ONNXNODEMETADATA), arg0, arg1, arg2, arg3) as __ONNXNODEMETADATA;
 
             return metadata;
         }
 
-        public static __NAMEDVALUE CreateNamedValue(this __TENSORBASE tensor, string name)
+        public static __ONNXNAMEDVALUE CreateNamedValue(this __ONNXTENSORBASE tensor, string name)
         {
             switch(tensor)
             {
-                case __ONNXTENSORS.Tensor<Boolean> typedTensor: return __NAMEDVALUE.CreateFromTensor(name, typedTensor);
+                case __ONNXTENSORS.Tensor<Boolean> typedTensor: return __ONNXNAMEDVALUE.CreateFromTensor(name, typedTensor);
 
-                case __ONNXTENSORS.Tensor<SByte> typedTensor: return __NAMEDVALUE.CreateFromTensor(name, typedTensor);
-                case __ONNXTENSORS.Tensor<Byte> typedTensor: return __NAMEDVALUE.CreateFromTensor(name, typedTensor);
+                case __ONNXTENSORS.Tensor<SByte> typedTensor: return __ONNXNAMEDVALUE.CreateFromTensor(name, typedTensor);
+                case __ONNXTENSORS.Tensor<Byte> typedTensor: return __ONNXNAMEDVALUE.CreateFromTensor(name, typedTensor);
 
-                case __ONNXTENSORS.Tensor<Char> typedTensor: return __NAMEDVALUE.CreateFromTensor(name, typedTensor);
-                case __ONNXTENSORS.Tensor<Int16> typedTensor: return __NAMEDVALUE.CreateFromTensor(name, typedTensor);
-                case __ONNXTENSORS.Tensor<UInt16> typedTensor: return __NAMEDVALUE.CreateFromTensor(name, typedTensor);
+                case __ONNXTENSORS.Tensor<Char> typedTensor: return __ONNXNAMEDVALUE.CreateFromTensor(name, typedTensor);
+                case __ONNXTENSORS.Tensor<Int16> typedTensor: return __ONNXNAMEDVALUE.CreateFromTensor(name, typedTensor);
+                case __ONNXTENSORS.Tensor<UInt16> typedTensor: return __ONNXNAMEDVALUE.CreateFromTensor(name, typedTensor);
 
-                case __ONNXTENSORS.Tensor<Int32> typedTensor: return __NAMEDVALUE.CreateFromTensor(name, typedTensor);
-                case __ONNXTENSORS.Tensor<UInt32> typedTensor: return __NAMEDVALUE.CreateFromTensor(name, typedTensor);
+                case __ONNXTENSORS.Tensor<Int32> typedTensor: return __ONNXNAMEDVALUE.CreateFromTensor(name, typedTensor);
+                case __ONNXTENSORS.Tensor<UInt32> typedTensor: return __ONNXNAMEDVALUE.CreateFromTensor(name, typedTensor);
 
-                case __ONNXTENSORS.Tensor<Int64> typedTensor: return __NAMEDVALUE.CreateFromTensor(name, typedTensor);
-                case __ONNXTENSORS.Tensor<UInt64> typedTensor: return __NAMEDVALUE.CreateFromTensor(name, typedTensor);
+                case __ONNXTENSORS.Tensor<Int64> typedTensor: return __ONNXNAMEDVALUE.CreateFromTensor(name, typedTensor);
+                case __ONNXTENSORS.Tensor<UInt64> typedTensor: return __ONNXNAMEDVALUE.CreateFromTensor(name, typedTensor);
 
                 #if NET5_0_OR_GREATER
-                case __ONNXTENSORS.Tensor<Half> typedTensor: return __NAMEDVALUE.CreateFromTensor(name, typedTensor);
+                case __ONNXTENSORS.Tensor<Half> typedTensor: return __ONNXNAMEDVALUE.CreateFromTensor(name, typedTensor);
                 #endif
-                case __ONNXTENSORS.Tensor<Single> typedTensor: return __NAMEDVALUE.CreateFromTensor(name, typedTensor);
-                case __ONNXTENSORS.Tensor<Double> typedTensor: return __NAMEDVALUE.CreateFromTensor(name, typedTensor);
+                case __ONNXTENSORS.Tensor<Single> typedTensor: return __ONNXNAMEDVALUE.CreateFromTensor(name, typedTensor);
+                case __ONNXTENSORS.Tensor<Double> typedTensor: return __ONNXNAMEDVALUE.CreateFromTensor(name, typedTensor);
 
                 default: throw new NotImplementedException(tensor.GetElementType().Name);
             }            
@@ -138,7 +134,7 @@ namespace __CODESUGAR_ROOTNAMESPACE__
             return false;
         }
 
-        public static __TENSORBASE GetSubTensor(this __TENSORBASE tensor, int idx)
+        public static __ONNXTENSORBASE GetSubTensor(this __ONNXTENSORBASE tensor, int idx)
         {
             switch(tensor)
             {

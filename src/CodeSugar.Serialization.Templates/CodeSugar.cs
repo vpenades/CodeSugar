@@ -41,13 +41,17 @@ namespace __CODESUGAR_ROOTNAMESPACE__
         /// <summary>
         /// NetStandard CUSTOM implementation for missing System.Runtime.CompilerServices.Unsafe
         /// </summary>
-        internal static class Unsafe
+        static class Unsafe
         {
             public static TTo As<TFrom, TTo>(ref TFrom source)
             {
                 return (TTo)(Object)source;
             }
 
+            public static int SizeOf<T>() where T:unmanaged
+            {
+                return System.Runtime.InteropServices.Marshal.SizeOf<T>();
+            }
         }
 
         #endif

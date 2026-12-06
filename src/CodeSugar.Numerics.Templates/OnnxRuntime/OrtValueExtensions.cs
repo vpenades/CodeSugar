@@ -1,4 +1,6 @@
-﻿using System;
+﻿// GENERATOR_REQUIRES: Microsoft.ML.OnnxRuntime.Managed
+
+using System;
 using System.Collections.Generic;
 using System.Text;
 using System.IO;
@@ -6,16 +8,11 @@ using System.Runtime.CompilerServices;
 
 #nullable disable
 
-using __ORTVALUE = Microsoft.ML.OnnxRuntime.OrtValue;
-using __ORTVALUEINFO = Microsoft.ML.OnnxRuntime.OrtTensorTypeAndShapeInfo;
-
 namespace __CODESUGAR_ROOTNAMESPACE__
 {
     internal static partial class CodeSugarNumericsExtensions
     {
-        
-
-        private static bool _TryGetTensorInfo<T>(__ORTVALUE value, out __ORTVALUEINFO info)
+        private static bool _TryGetTensorInfo<T>(__ONNXORTVALUE value, out __ONNXORTVALUEINFO info)
         {
             info = default;
             if (value == null) return false;
@@ -31,7 +28,7 @@ namespace __CODESUGAR_ROOTNAMESPACE__
             return true;
         }
 
-        private static Exception _GetTensorInfoException<T>(__ORTVALUE value, string name)
+        private static Exception _GetTensorInfoException<T>(__ONNXORTVALUE value, string name)
         {
             
             if (value == null) return new ArgumentNullException(name);

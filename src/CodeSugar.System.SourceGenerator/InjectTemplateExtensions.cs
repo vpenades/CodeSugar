@@ -11,7 +11,7 @@ namespace CodeSugar
     {
         protected override void InjectSources(SourceProductionContext context, CodeGenerationContext cgc)
         {
-            ProcessTemplates(context, cgc,"Ststem", n => n.Contains(".System."));            
+            ProcessTemplates(context, cgc,"System", n => n.Contains(".System."));            
         }
 
         private int _TemplateIndex = 0;

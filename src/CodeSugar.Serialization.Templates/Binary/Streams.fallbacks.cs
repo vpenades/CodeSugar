@@ -8,15 +8,13 @@ using System.Diagnostics;
 
 #nullable disable
 
-using __STREAM = System.IO.Stream;
-
 namespace __CODESUGAR_ROOTNAMESPACE__
 {
     internal static partial class CodeSugarSerializationExtensions
     {
         // these methods are copied from CodeSugar.Sys.IO.Sources/Stream.Net8.pp.cs  for internal use only in this library.
 
-#if !NET8_0_OR_GREATER
+        #if !NET8_0_OR_GREATER
 
         [DebuggerStepThrough]
         private static void ReadExactly(__STREAM stream, Span<byte> buffer)
