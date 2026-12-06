@@ -22,6 +22,8 @@ namespace CodeSugar
 
             foreach (var code in EmbeddedTemplates.GetEmbeddedTemplates(name, nameChecker))
             {
+                if (!cgc.CheckCodeRequirements(code)) continue;
+
                 var xcode = processor.ProcessTemplate(code);
 
                 context.AddSource($"CodeSugar.{name}{_TemplateIndex}.g.cs", xcode);
